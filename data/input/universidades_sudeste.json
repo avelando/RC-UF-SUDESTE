@@ -1,0 +1,135 @@
+[
+  {
+    "sigla": "UFRJ",
+    "nome_oficial": "Universidade Federal do Rio de Janeiro",
+    "estado": "RJ",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26245"
+  },
+  {
+    "sigla": "UFMG",
+    "nome_oficial": "Universidade Federal de Minas Gerais",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26238"
+  },
+  {
+    "sigla": "UFF",
+    "nome_oficial": "Universidade Federal Fluminense",
+    "estado": "RJ",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26236"
+  },
+  {
+    "sigla": "UNIFESP",
+    "nome_oficial": "Universidade Federal de São Paulo",
+    "estado": "SP",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26262"
+  },
+  {
+    "sigla": "UFSCar",
+    "nome_oficial": "Universidade Federal de São Carlos",
+    "estado": "SP",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26280"
+  },
+  {
+    "sigla": "UFV",
+    "nome_oficial": "Universidade Federal de Viçosa",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26282"
+  },
+  {
+    "sigla": "UFES",
+    "nome_oficial": "Universidade Federal do Espírito Santo",
+    "estado": "ES",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26234"
+  },
+  {
+    "sigla": "UFU",
+    "nome_oficial": "Fundação Universidade Federal de Uberlândia",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26274"
+  },
+  {
+    "sigla": "UFJF",
+    "nome_oficial": "Universidade Federal de Juiz de Fora",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26237"
+  },
+  {
+    "sigla": "UNIRIO",
+    "nome_oficial": "Universidade Federal do Estado do Rio de Janeiro",
+    "estado": "RJ",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26269"
+  },
+  {
+    "sigla": "UFLA",
+    "nome_oficial": "Universidade Federal de Lavras",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26263"
+  },
+  {
+    "sigla": "UFABC",
+    "nome_oficial": "Universidade Federal do ABC",
+    "estado": "SP",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26352"
+  },
+  {
+    "sigla": "UFRRJ",
+    "nome_oficial": "Universidade Federal Rural do Rio de Janeiro",
+    "estado": "RJ",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26249"
+  },
+  {
+    "sigla": "UFOP",
+    "nome_oficial": "Universidade Federal de Ouro Preto",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26277"
+  },
+  {
+    "sigla": "UFSJ",
+    "nome_oficial": "Fundação Universidade Federal de São João del-Rei",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26285"
+  },
+  {
+    "sigla": "UFVJM",
+    "nome_oficial": "Universidade Federal dos Vales do Jequitinhonha e Mucuri",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26255"
+  },
+  {
+    "sigla": "UFTM",
+    "nome_oficial": "Universidade Federal do Triângulo Mineiro",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26254"
+  },
+  {
+    "sigla": "UNIFAL-MG",
+    "nome_oficial": "Universidade Federal de Alfenas",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26260"
+  },
+  {
+    "sigla": "UNIFEI",
+    "nome_oficial": "Universidade Federal de Itajubá",
+    "estado": "MG",
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26261"
+  }
+]
