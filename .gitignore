@@ -2,7 +2,9 @@
 .env
 
 # Dados brutos e processados
-data/raw/
+dados_portal_transparencia/professores_magisterio_superior_mensal/
+
+data/input/UF_works.csv
 data/processed/
 
 # Python
@@ -17,6 +19,3 @@ venv/
 # Sistema
 .DS_Store
 Thumbs.db
-
-# Dados baixados do Portal da Transparência
-dados_portal_transparencia/
