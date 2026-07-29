@@ -10,7 +10,7 @@
     "situacoes_vinculo_alvo": [
         "ATIVO PERMANENTE"
     ],
-    "exigir_remuneracao_na_competencia": true,
+    "exigir_remuneracao_na_competencia": false,
     "falhar_se_competencia_sem_resultados": true,
     "excluir_uf_nao_confirmada_dos_consolidados": true,
     "url_download": "https://portaldatransparencia.gov.br/download-de-dados/servidores/{competencia}_Servidores_SIAPE",

@@ -61,6 +61,35 @@ def normalizar_codigo_orgao(valor: Any) -> str:
     )
 
 
+def normalizar_id_servidor(valor: Any) -> str:
+    """
+    Normaliza o ID do servidor para permitir o
+    cruzamento entre Cadastro, Remuneração e
+    arquivos complementares.
+
+    Exemplos:
+        123456   -> 123456
+        123456.0 -> 123456
+        00123456 -> 123456
+    """
+    texto = str(valor or "").strip()
+
+    if not texto:
+        return ""
+
+    numero = re.fullmatch(
+        r"(\d+)(?:[.,]0+)?",
+        texto,
+    )
+
+    if numero:
+        return str(
+            int(numero.group(1))
+        )
+
+    return texto
+
+
 def normalizar_uf(valor: Any) -> str:
     uf = normalizar_texto(valor)
     return uf if re.fullmatch(r"[A-Z]{2}", uf) else ""

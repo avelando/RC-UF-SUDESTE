@@ -27,6 +27,7 @@ from .util import (
     normalizar_cabecalho,
     normalizar_codigo_orgao,
     normalizar_data,
+    normalizar_id_servidor,
     normalizar_texto,
     normalizar_uf,
     numero_brasileiro,
@@ -390,9 +391,11 @@ def _carregar_ids_com_remuneracao(
         ):
             continue
 
-        id_servidor = valor_primeiro(
-            row,
-            "ID_SERVIDOR_PORTAL",
+        id_servidor = normalizar_id_servidor(
+            valor_primeiro(
+                row,
+                "ID_SERVIDOR_PORTAL",
+            )
         )
 
         if id_servidor:
@@ -521,9 +524,11 @@ def _filtrar_cadastro(
 
                 continue
 
-            id_servidor = valor_primeiro(
-                row,
-                "ID_SERVIDOR_PORTAL",
+            id_servidor = normalizar_id_servidor(
+                valor_primeiro(
+                    row,
+                    "ID_SERVIDOR_PORTAL",
+                )
             )
 
             if (
@@ -718,9 +723,11 @@ def _montar_registro_base(
     ),
     criterio_universidade: str | None,
 ) -> dict[str, Any]:
-    id_servidor = valor_primeiro(
-        row,
-        "ID_SERVIDOR_PORTAL",
+    id_servidor = normalizar_id_servidor(
+        valor_primeiro(
+            row,
+            "ID_SERVIDOR_PORTAL",
+        )
     )
 
     nome = valor_primeiro(
@@ -904,9 +911,11 @@ def _carregar_remuneracoes_alvo(
     for row in iterar_csv_portal(
         remuneracao_path
     ):
-        id_servidor = valor_primeiro(
-            row,
-            "ID_SERVIDOR_PORTAL",
+        id_servidor = normalizar_id_servidor(
+            valor_primeiro(
+                row,
+                "ID_SERVIDOR_PORTAL",
+            )
         )
 
         nome = valor_primeiro(
@@ -996,9 +1005,11 @@ def _carregar_complementares_alvo(
         for row in iterar_csv_portal(
             caminho
         ):
-            id_servidor = valor_primeiro(
-                row,
-                "ID_SERVIDOR_PORTAL",
+            id_servidor = normalizar_id_servidor(
+                valor_primeiro(
+                    row,
+                    "ID_SERVIDOR_PORTAL",
+                )
             )
 
             nome = valor_primeiro(
@@ -1200,12 +1211,23 @@ def _gerar_saidas_mensais(
                     ),
                 }
 
-                registro["remuneracoes"] = (
+                remuneracoes_pessoa = (
                     remuneracoes.get(
                         id_pessoa,
                         [],
                     )
                 )
+
+                registro[
+                    "tem_registro_remuneracao_no_arquivo"
+                ] = bool(
+                    remuneracoes_pessoa
+                )
+
+                if remuneracoes_pessoa:
+                    registro[
+                        "remuneracoes"
+                    ] = remuneracoes_pessoa
 
                 complementares_pessoa = (
                     dados_complementares.get(
