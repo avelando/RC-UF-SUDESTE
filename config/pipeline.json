@@ -1,0 +1,27 @@
+{
+    "ano_inicial": 2014,
+    "mes_inicial": 1,
+    "ano_final": 2024,
+    "mes_final": 12,
+    "cargos_alvo": [
+        "PROFESSOR DO MAGISTERIO SUPERIOR",
+        "PROFESSOR TITULAR-LIVRE MAG SUPERIOR"
+    ],
+    "situacoes_vinculo_alvo": [
+        "ATIVO PERMANENTE"
+    ],
+    "exigir_remuneracao_na_competencia": true,
+    "falhar_se_competencia_sem_resultados": true,
+    "excluir_uf_nao_confirmada_dos_consolidados": true,
+    "url_download": "https://portaldatransparencia.gov.br/download-de-dados/servidores/{competencia}_Servidores_SIAPE",
+    "timeout_segundos": 300,
+    "tentativas_download": 5,
+    "chunk_download_bytes": 1048576,
+    "excluir_temporarios_apos_sucesso": true,
+    "incluir_remuneracao": true,
+    "incluir_arquivos_complementares": true,
+    "gerar_saida_brasil": true,
+    "gerar_saida_por_uf": true,
+    "gerar_saida_por_regiao": true,
+    "falhar_se_ano_incompleto": true
+}

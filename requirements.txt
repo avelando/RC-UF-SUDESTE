@@ -1,4 +1,1 @@
-requests
-tqdm
-pandas
-python-dotenv
+requests>=2.32,<3

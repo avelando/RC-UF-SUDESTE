@@ -1,0 +1,766 @@
+[
+  {
+    "sigla": "UnB",
+    "nome_oficial": "Universidade de Brasília",
+    "estado_sede": "DF",
+    "ufs_atuacao": [
+      "DF"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26271",
+    "incluir": true
+  },
+  {
+    "sigla": "UFG",
+    "nome_oficial": "Universidade Federal de Goiás",
+    "estado_sede": "GO",
+    "ufs_atuacao": [
+      "GO"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26235",
+    "incluir": true
+  },
+  {
+    "sigla": "UFMS",
+    "nome_oficial": "Universidade Federal de Mato Grosso do Sul",
+    "estado_sede": "MS",
+    "ufs_atuacao": [
+      "MS"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26283",
+    "incluir": true
+  },
+  {
+    "sigla": "UFMT",
+    "nome_oficial": "Universidade Federal de Mato Grosso",
+    "estado_sede": "MT",
+    "ufs_atuacao": [
+      "MT"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26276",
+    "incluir": true
+  },
+  {
+    "sigla": "UFGD",
+    "nome_oficial": "Universidade Federal da Grande Dourados",
+    "estado_sede": "MS",
+    "ufs_atuacao": [
+      "MS"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26350",
+    "incluir": true
+  },
+  {
+    "sigla": "UFJ",
+    "nome_oficial": "Universidade Federal de Jataí",
+    "estado_sede": "GO",
+    "ufs_atuacao": [
+      "GO"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26453",
+    "incluir": true
+  },
+  {
+    "sigla": "UFCAT",
+    "nome_oficial": "Universidade Federal de Catalão",
+    "estado_sede": "GO",
+    "ufs_atuacao": [
+      "GO"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26452",
+    "incluir": true
+  },
+  {
+    "sigla": "UFR",
+    "nome_oficial": "Universidade Federal de Rondonópolis",
+    "estado_sede": "MT",
+    "ufs_atuacao": [
+      "MT"
+    ],
+    "regiao": "Centro-Oeste",
+    "codigo_orgao_siape": "26454",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPE",
+    "nome_oficial": "Universidade Federal de Pernambuco",
+    "estado_sede": "PE",
+    "ufs_atuacao": [
+      "PE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26242",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPB",
+    "nome_oficial": "Universidade Federal da Paraíba",
+    "estado_sede": "PB",
+    "ufs_atuacao": [
+      "PB"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26240",
+    "incluir": true
+  },
+  {
+    "sigla": "UFC",
+    "nome_oficial": "Universidade Federal do Ceará",
+    "estado_sede": "CE",
+    "ufs_atuacao": [
+      "CE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26233",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRN",
+    "nome_oficial": "Universidade Federal do Rio Grande do Norte",
+    "estado_sede": "RN",
+    "ufs_atuacao": [
+      "RN"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26243",
+    "incluir": true
+  },
+  {
+    "sigla": "UFBA",
+    "nome_oficial": "Universidade Federal da Bahia",
+    "estado_sede": "BA",
+    "ufs_atuacao": [
+      "BA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26232",
+    "incluir": true
+  },
+  {
+    "sigla": "UFS",
+    "nome_oficial": "Universidade Federal de Sergipe",
+    "estado_sede": "SE",
+    "ufs_atuacao": [
+      "SE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26281",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRPE",
+    "nome_oficial": "Universidade Federal Rural de Pernambuco",
+    "estado_sede": "PE",
+    "ufs_atuacao": [
+      "PE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26248",
+    "incluir": true
+  },
+  {
+    "sigla": "UFCG",
+    "nome_oficial": "Universidade Federal de Campina Grande",
+    "estado_sede": "PB",
+    "ufs_atuacao": [
+      "PB"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26252",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPI",
+    "nome_oficial": "Universidade Federal do Piauí",
+    "estado_sede": "PI",
+    "ufs_atuacao": [
+      "PI"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26279",
+    "incluir": true
+  },
+  {
+    "sigla": "UFAL",
+    "nome_oficial": "Universidade Federal de Alagoas",
+    "estado_sede": "AL",
+    "ufs_atuacao": [
+      "AL"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26231",
+    "incluir": true
+  },
+  {
+    "sigla": "UFMA",
+    "nome_oficial": "Universidade Federal do Maranhão",
+    "estado_sede": "MA",
+    "ufs_atuacao": [
+      "MA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26272",
+    "incluir": true
+  },
+  {
+    "sigla": "UFERSA",
+    "nome_oficial": "Universidade Federal Rural do Semi-Árido",
+    "estado_sede": "RN",
+    "ufs_atuacao": [
+      "RN"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26264",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRB",
+    "nome_oficial": "Universidade Federal do Recôncavo da Bahia",
+    "estado_sede": "BA",
+    "ufs_atuacao": [
+      "BA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26351",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIVASF",
+    "nome_oficial": "Universidade Federal do Vale do São Francisco",
+    "estado_sede": "PE",
+    "ufs_atuacao": [
+      "PE",
+      "BA",
+      "PI"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26230",
+    "incluir": true
+  },
+  {
+    "sigla": "UNILAB",
+    "nome_oficial": "Universidade da Integração Internacional da Lusofonia Afro-Brasileira",
+    "estado_sede": "CE",
+    "ufs_atuacao": [
+      "CE",
+      "BA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26442",
+    "incluir": true
+  },
+  {
+    "sigla": "UFCA",
+    "nome_oficial": "Universidade Federal do Cariri",
+    "estado_sede": "CE",
+    "ufs_atuacao": [
+      "CE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26449",
+    "incluir": true
+  },
+  {
+    "sigla": "UFSB",
+    "nome_oficial": "Universidade Federal do Sul da Bahia",
+    "estado_sede": "BA",
+    "ufs_atuacao": [
+      "BA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26450",
+    "incluir": true
+  },
+  {
+    "sigla": "UFOB",
+    "nome_oficial": "Universidade Federal do Oeste da Bahia",
+    "estado_sede": "BA",
+    "ufs_atuacao": [
+      "BA"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26447",
+    "incluir": true
+  },
+  {
+    "sigla": "UFDPar",
+    "nome_oficial": "Universidade Federal do Delta do Parnaíba",
+    "estado_sede": "PI",
+    "ufs_atuacao": [
+      "PI"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26455",
+    "incluir": true
+  },
+  {
+    "sigla": "UFAPE",
+    "nome_oficial": "Universidade Federal do Agreste de Pernambuco",
+    "estado_sede": "PE",
+    "ufs_atuacao": [
+      "PE"
+    ],
+    "regiao": "Nordeste",
+    "codigo_orgao_siape": "26456",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPA",
+    "nome_oficial": "Universidade Federal do Pará",
+    "estado_sede": "PA",
+    "ufs_atuacao": [
+      "PA"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26239",
+    "incluir": true
+  },
+  {
+    "sigla": "UFAM",
+    "nome_oficial": "Universidade Federal do Amazonas",
+    "estado_sede": "AM",
+    "ufs_atuacao": [
+      "AM"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26270",
+    "incluir": true
+  },
+  {
+    "sigla": "UFT",
+    "nome_oficial": "Universidade Federal do Tocantins",
+    "estado_sede": "TO",
+    "ufs_atuacao": [
+      "TO"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26251",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIR",
+    "nome_oficial": "Universidade Federal de Rondônia",
+    "estado_sede": "RO",
+    "ufs_atuacao": [
+      "RO"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26268",
+    "incluir": true
+  },
+  {
+    "sigla": "UFOPA",
+    "nome_oficial": "Universidade Federal do Oeste do Pará",
+    "estado_sede": "PA",
+    "ufs_atuacao": [
+      "PA"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26441",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRA",
+    "nome_oficial": "Universidade Federal Rural da Amazônia",
+    "estado_sede": "PA",
+    "ufs_atuacao": [
+      "PA"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26253",
+    "incluir": true
+  },
+  {
+    "sigla": "UFAC",
+    "nome_oficial": "Universidade Federal do Acre",
+    "estado_sede": "AC",
+    "ufs_atuacao": [
+      "AC"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26275",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIFAP",
+    "nome_oficial": "Universidade Federal do Amapá",
+    "estado_sede": "AP",
+    "ufs_atuacao": [
+      "AP"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26286",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRR",
+    "nome_oficial": "Universidade Federal de Roraima",
+    "estado_sede": "RR",
+    "ufs_atuacao": [
+      "RR"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26250",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIFESSPA",
+    "nome_oficial": "Universidade Federal do Sul e Sudeste do Pará",
+    "estado_sede": "PA",
+    "ufs_atuacao": [
+      "PA"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26448",
+    "incluir": true
+  },
+  {
+    "sigla": "UFNT",
+    "nome_oficial": "Universidade Federal do Norte do Tocantins",
+    "estado_sede": "TO",
+    "ufs_atuacao": [
+      "TO"
+    ],
+    "regiao": "Norte",
+    "codigo_orgao_siape": "26457",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRJ",
+    "nome_oficial": "Universidade Federal do Rio de Janeiro",
+    "estado_sede": "RJ",
+    "ufs_atuacao": [
+      "RJ"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26245",
+    "incluir": true
+  },
+  {
+    "sigla": "UFMG",
+    "nome_oficial": "Universidade Federal de Minas Gerais",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26238",
+    "incluir": true
+  },
+  {
+    "sigla": "UFF",
+    "nome_oficial": "Universidade Federal Fluminense",
+    "estado_sede": "RJ",
+    "ufs_atuacao": [
+      "RJ"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26236",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIFESP",
+    "nome_oficial": "Universidade Federal de São Paulo",
+    "estado_sede": "SP",
+    "ufs_atuacao": [
+      "SP"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26262",
+    "incluir": true
+  },
+  {
+    "sigla": "UFSCar",
+    "nome_oficial": "Universidade Federal de São Carlos",
+    "estado_sede": "SP",
+    "ufs_atuacao": [
+      "SP"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26280",
+    "incluir": true
+  },
+  {
+    "sigla": "UFV",
+    "nome_oficial": "Universidade Federal de Viçosa",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26282",
+    "incluir": true
+  },
+  {
+    "sigla": "UFES",
+    "nome_oficial": "Universidade Federal do Espírito Santo",
+    "estado_sede": "ES",
+    "ufs_atuacao": [
+      "ES"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26234",
+    "incluir": true
+  },
+  {
+    "sigla": "UFU",
+    "nome_oficial": "Universidade Federal de Uberlândia",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26274",
+    "incluir": true
+  },
+  {
+    "sigla": "UFJF",
+    "nome_oficial": "Universidade Federal de Juiz de Fora",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26237",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIRIO",
+    "nome_oficial": "Universidade Federal do Estado do Rio de Janeiro",
+    "estado_sede": "RJ",
+    "ufs_atuacao": [
+      "RJ"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26269",
+    "incluir": true
+  },
+  {
+    "sigla": "UFLA",
+    "nome_oficial": "Universidade Federal de Lavras",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26263",
+    "incluir": true
+  },
+  {
+    "sigla": "UFABC",
+    "nome_oficial": "Universidade Federal do ABC",
+    "estado_sede": "SP",
+    "ufs_atuacao": [
+      "SP"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26352",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRRJ",
+    "nome_oficial": "Universidade Federal Rural do Rio de Janeiro",
+    "estado_sede": "RJ",
+    "ufs_atuacao": [
+      "RJ"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26249",
+    "incluir": true
+  },
+  {
+    "sigla": "UFOP",
+    "nome_oficial": "Universidade Federal de Ouro Preto",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26277",
+    "incluir": true
+  },
+  {
+    "sigla": "UFSJ",
+    "nome_oficial": "Universidade Federal de São João del-Rei",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26285",
+    "incluir": true
+  },
+  {
+    "sigla": "UFVJM",
+    "nome_oficial": "Universidade Federal dos Vales do Jequitinhonha e Mucuri",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26255",
+    "incluir": true
+  },
+  {
+    "sigla": "UFTM",
+    "nome_oficial": "Universidade Federal do Triângulo Mineiro",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26254",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIFAL-MG",
+    "nome_oficial": "Universidade Federal de Alfenas",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26260",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIFEI",
+    "nome_oficial": "Universidade Federal de Itajubá",
+    "estado_sede": "MG",
+    "ufs_atuacao": [
+      "MG"
+    ],
+    "regiao": "Sudeste",
+    "codigo_orgao_siape": "26261",
+    "incluir": true
+  },
+  {
+    "sigla": "UFRGS",
+    "nome_oficial": "Universidade Federal do Rio Grande do Sul",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26244",
+    "incluir": true
+  },
+  {
+    "sigla": "UFSC",
+    "nome_oficial": "Universidade Federal de Santa Catarina",
+    "estado_sede": "SC",
+    "ufs_atuacao": [
+      "SC"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26246",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPR",
+    "nome_oficial": "Universidade Federal do Paraná",
+    "estado_sede": "PR",
+    "ufs_atuacao": [
+      "PR"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26241",
+    "incluir": true
+  },
+  {
+    "sigla": "UFSM",
+    "nome_oficial": "Universidade Federal de Santa Maria",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26247",
+    "incluir": true
+  },
+  {
+    "sigla": "UTFPR",
+    "nome_oficial": "Universidade Tecnológica Federal do Paraná",
+    "estado_sede": "PR",
+    "ufs_atuacao": [
+      "PR"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26258",
+    "incluir": true
+  },
+  {
+    "sigla": "UFPel",
+    "nome_oficial": "Universidade Federal de Pelotas",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26278",
+    "incluir": true
+  },
+  {
+    "sigla": "FURG",
+    "nome_oficial": "Universidade Federal do Rio Grande",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26273",
+    "incluir": true
+  },
+  {
+    "sigla": "UNIPAMPA",
+    "nome_oficial": "Universidade Federal do Pampa",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26266",
+    "incluir": true
+  },
+  {
+    "sigla": "UFFS",
+    "nome_oficial": "Universidade Federal da Fronteira Sul",
+    "estado_sede": "SC",
+    "ufs_atuacao": [
+      "SC",
+      "PR",
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26440",
+    "incluir": true
+  },
+  {
+    "sigla": "UFCSPA",
+    "nome_oficial": "Universidade Federal de Ciências da Saúde de Porto Alegre",
+    "estado_sede": "RS",
+    "ufs_atuacao": [
+      "RS"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26284",
+    "incluir": true
+  },
+  {
+    "sigla": "UNILA",
+    "nome_oficial": "Universidade Federal da Integração Latino-Americana",
+    "estado_sede": "PR",
+    "ufs_atuacao": [
+      "PR"
+    ],
+    "regiao": "Sul",
+    "codigo_orgao_siape": "26267",
+    "incluir": true
+  }
+]

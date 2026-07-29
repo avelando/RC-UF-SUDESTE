@@ -1,21 +1,12 @@
-# Variáveis sensíveis
+.venv/
+__pycache__/
+*.py[cod]
 .env
 
-# Dados brutos e processados
-dados_portal_transparencia/professores_magisterio_superior_mensal/
+logs/*.log
 
-data/input/UF_works.csv
-data/processed/
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Sistema
-.DS_Store
-Thumbs.db
+data/trabalho/
+data/controle/
+data/rejeitados/
+data/final/mensal/
+data/final/historico/
