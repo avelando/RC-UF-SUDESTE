@@ -12,6 +12,9 @@ from .consolidacao import (
     consolidar_historico,
 )
 from .mensal import processar_competencia
+from .preprocessamento import (
+    gerar_historico_preprocessado,
+)
 from .util import iterar_competencias
 
 
@@ -23,6 +26,7 @@ OPCOES_MENU_PROFESSORES = {
     "5": "Consolidar todos os anos",
     "6": "Gerar o histórico completo",
     "7": "Validar as configurações",
+    "8": "Gerar arquivos finais pré-processados",
     "0": "Voltar ao menu principal",
 }
 
@@ -71,6 +75,9 @@ def executar_menu_professores() -> None:
 
             elif opcao == "7":
                 validar_configuracoes()
+
+            elif opcao == "8":
+                gerar_preprocessado()
 
             else:
                 print("\nOpção inválida.")
@@ -169,9 +176,29 @@ def executar_etapa_completa() -> None:
         config=config,
     )
 
-    mostrar_resumo(resultado_historico)
+    mostrar_resumo(
+        resultado_historico
+    )
 
-    print("\nPrimeira etapa concluída com sucesso.")
+    print(
+        "\nGerando arquivos finais "
+        "pré-processados..."
+    )
+
+    resultado_preprocessado = (
+        gerar_historico_preprocessado(
+            config=config,
+            forcar=True,
+        )
+    )
+
+    mostrar_resumo(
+        resultado_preprocessado
+    )
+
+    print(
+        "\nPrimeira etapa concluída com sucesso."
+    )
 
 
 def processar_uma_competencia() -> None:
@@ -366,7 +393,45 @@ def gerar_historico() -> None:
         forcar=forcar,
     )
 
-    mostrar_resumo(resultado)
+    mostrar_resumo(
+        resultado
+    )
+
+    print(
+        "\nGerando os arquivos finais "
+        "pré-processados..."
+    )
+
+    resultado_preprocessado = (
+        gerar_historico_preprocessado(
+            config=config,
+            forcar=forcar,
+        )
+    )
+
+    mostrar_resumo(
+        resultado_preprocessado
+    )
+
+
+def gerar_preprocessado() -> None:
+    config = carregar_configuracao()
+
+    forcar = confirmar(
+        "Deseja substituir os arquivos "
+        "pré-processados existentes?"
+    )
+
+    resultado = (
+        gerar_historico_preprocessado(
+            config=config,
+            forcar=forcar,
+        )
+    )
+
+    mostrar_resumo(
+        resultado
+    )
 
 
 def validar_configuracoes() -> None:

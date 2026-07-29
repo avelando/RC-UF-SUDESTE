@@ -5,8 +5,15 @@ __pycache__/
 
 logs/*.log
 
-data/trabalho/
 data/controle/
 data/rejeitados/
 data/final/
 data/final/historico/
+
+data/works/openalex/
+data/entrada/trabalhos/*.csv
+data/final/trabalhos_openalex.part/
+
+data/works/trabalhos_openalex.tmp/
+
+data/final/trabalhos_openalex.anterior/

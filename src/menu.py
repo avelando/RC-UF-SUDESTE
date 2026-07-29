@@ -4,17 +4,21 @@ import os
 from collections.abc import Callable
 
 from .menu_professores import executar_menu_professores
+from .menu_trabalhos import executar_menu_trabalhos
 
 
 AcaoMenu = Callable[[], None]
 
 
-# Para adicionar novas etapas futuramente,
-# basta incluir uma nova entrada neste dicionário.
 OPCOES_MENU_PRINCIPAL: dict[str, tuple[str, AcaoMenu]] = {
     "1": (
         "Download e organização dos professores das universidades federais",
         executar_menu_professores,
+    ),
+
+    "2": (
+        "Pré-processamento dos trabalhos e autores OpenAlex",
+        executar_menu_trabalhos,
     ),
 }
 
