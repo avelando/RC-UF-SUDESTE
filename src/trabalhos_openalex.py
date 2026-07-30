@@ -12,6 +12,7 @@ from typing import Any, Iterator, TextIO
 
 from .configuracao import Configuracao
 from .util import (
+    EscritorJsonlAtomico,
     normalizar_cabecalho,
     salvar_json_atomico,
 )
@@ -518,6 +519,10 @@ def processar_trabalhos_openalex(
 
     processamento_concluido = False
 
+    escritor_autorias: (
+        EscritorJsonlAtomico | None
+    ) = None
+
     try:
         _preparar_banco(
             conexao
@@ -722,6 +727,15 @@ def processar_trabalhos_openalex(
             escritor_geral
         )
 
+        escritor_autorias = (
+            EscritorJsonlAtomico(
+                pasta_publicacao
+                / "autorias-geral.jsonl"
+            )
+        )
+
+        escritor_autorias.abrir()
+
         estatisticas_geral = Counter()
 
         consulta = conexao.execute(
@@ -773,6 +787,15 @@ def processar_trabalhos_openalex(
                 registro
             )
 
+            for autoria_indice in (
+                _iterar_autorias_indice(
+                    registro
+                )
+            ):
+                escritor_autorias.escrever(
+                    autoria_indice
+                )
+
             atualizar_estatisticas(
                 estatisticas_geral,
                 registro,
@@ -806,6 +829,8 @@ def processar_trabalhos_openalex(
         escritores_abertos.remove(
             escritor_geral
         )
+
+        escritor_autorias.concluir()
 
         conexao.close()
 
@@ -841,8 +866,12 @@ def processar_trabalhos_openalex(
                 )
             ),
 
-            "arquivo_geral": (
-                "works-geral.json"
+            "arquivo_indice_autorias": (
+                "autorias-geral.jsonl"
+            ),
+
+            "quantidade_autorias_indexadas": (
+                escritor_autorias.quantidade
             ),
 
             "quantidade_ocorrencias_regionais": (
@@ -890,6 +919,9 @@ def processar_trabalhos_openalex(
         ):
             escritor.cancelar()
 
+        if escritor_autorias is not None:
+            escritor_autorias.cancelar()
+
         try:
             conexao.close()
         except sqlite3.Error:
@@ -915,6 +947,171 @@ def processar_trabalhos_openalex(
         raise
 
 
+def _iterar_autorias_indice(
+    registro: dict[str, Any],
+) -> Iterator[dict[str, Any]]:
+    instituicoes = registro.get(
+        "instituicoes_do_trabalho",
+        [],
+    )
+
+    ids_instituicoes = sorted(
+        {
+            item.get(
+                "openalex_institution_id"
+            )
+            for item in instituicoes
+            if item.get(
+                "openalex_institution_id"
+            )
+        }
+    )
+
+    nomes_instituicoes = sorted(
+        {
+            item.get("nome")
+            for item in instituicoes
+            if item.get("nome")
+        }
+    )
+
+    integridade = registro.get(
+        "integridade_exportacao",
+        {},
+    )
+
+    for autoria in registro.get(
+        "autorias",
+        [],
+    ):
+        yield {
+            "openalex_work_id": (
+                registro.get(
+                    "openalex_work_id"
+                )
+            ),
+
+            "titulo": registro.get(
+                "titulo"
+            ),
+
+            "data_publicacao": (
+                registro.get(
+                    "data_publicacao"
+                )
+            ),
+
+            "ano_publicacao": (
+                registro.get(
+                    "ano_publicacao"
+                )
+            ),
+
+            "tipo": registro.get(
+                "tipo"
+            ),
+
+            "doi": registro.get(
+                "doi"
+            ),
+
+            "ordem_autoria": autoria.get(
+                "ordem"
+            ),
+
+            "nome_autor": autoria.get(
+                "nome"
+            ),
+
+            "nome_autor_normalizado": (
+                autoria.get(
+                    "nome_normalizado"
+                )
+            ),
+
+            "openalex_author_id": (
+                autoria.get(
+                    "openalex_author_id"
+                )
+            ),
+
+            "orcid": autoria.get(
+                "orcid"
+            ),
+
+            "autor_correspondente": (
+                autoria.get(
+                    "autor_correspondente",
+                    False,
+                )
+            ),
+
+            "openalex_institution_ids_trabalho": (
+                ids_instituicoes
+            ),
+
+            "nomes_instituicoes_trabalho": (
+                nomes_instituicoes
+            ),
+
+            "quantidade_instituicoes_trabalho": (
+                max(
+                    len(ids_instituicoes),
+                    len(nomes_instituicoes),
+                )
+            ),
+
+            "openalex_ids_autores_correspondentes": (
+                registro.get(
+                    "openalex_ids_autores_correspondentes",
+                    [],
+                )
+            ),
+
+            "openalex_ids_instituicoes_correspondentes": (
+                registro.get(
+                    "openalex_ids_instituicoes_correspondentes",
+                    [],
+                )
+            ),
+
+            "autorias_possivelmente_truncadas": (
+                integridade.get(
+                    "autorias_possivelmente_truncadas",
+                    False,
+                )
+            ),
+
+            "instituicoes_possivelmente_truncadas": (
+                integridade.get(
+                    "instituicoes_possivelmente_truncadas",
+                    False,
+                )
+            ),
+
+            "lista_autor_id_alinhada": (
+                integridade.get(
+                    "lista_autor_id_alinhada",
+                    False,
+                )
+            ),
+
+            "lista_instituicao_id_alinhada": (
+                integridade.get(
+                    "lista_instituicao_id_alinhada",
+                    False,
+                )
+            ),
+
+            "regioes_dos_arquivos_origem": (
+                registro.get(
+                    "regioes_dos_arquivos_origem",
+                    [],
+                )
+            ),
+        }
+        
+
 def _arquivos_saida_esperados() -> set[str]:
     arquivos = {
         dados["saida"]
@@ -926,6 +1123,7 @@ def _arquivos_saida_esperados() -> set[str]:
     arquivos.update(
         {
             "works-geral.json",
+            "autorias-geral.jsonl",
             "manifest.json",
         }
     )

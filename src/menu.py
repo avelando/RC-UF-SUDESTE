@@ -4,7 +4,7 @@ import os
 from collections.abc import Callable
 
 from .menu_professores import executar_menu_professores
-from .menu_trabalhos import executar_menu_trabalhos
+from .menu_trabalhos import associar_professores, executar_menu_trabalhos
 
 
 AcaoMenu = Callable[[], None]
@@ -19,6 +19,10 @@ OPCOES_MENU_PRINCIPAL: dict[str, tuple[str, AcaoMenu]] = {
     "2": (
         "Pré-processamento dos trabalhos e autores OpenAlex",
         executar_menu_trabalhos,
+    ),
+    "3": (
+        "Associar professores a perfis OpenAlex",
+        associar_professores,
     ),
 }
 

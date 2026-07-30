@@ -1,0 +1,693 @@
+{
+  "26271": {
+    "sigla": "UnB",
+    "nome_oficial": "Universidade de Brasília",
+    "openalex_institution_ids": [
+      "I150729083"
+    ],
+    "aliases": [
+      "University of Brasília"
+    ]
+  },
+  "26235": {
+    "sigla": "UFG",
+    "nome_oficial": "Universidade Federal de Goiás",
+    "openalex_institution_ids": [
+      "I68106152"
+    ],
+    "aliases": [
+      "Federal University of Goiás"
+    ]
+  },
+  "26283": {
+    "sigla": "UFMS",
+    "nome_oficial": "Universidade Federal de Mato Grosso do Sul",
+    "openalex_institution_ids": [
+      "I122558511"
+    ],
+    "aliases": [
+      "Federal University of Mato Grosso do Sul"
+    ]
+  },
+  "26276": {
+    "sigla": "UFMT",
+    "nome_oficial": "Universidade Federal de Mato Grosso",
+    "openalex_institution_ids": [
+      "I32725510"
+    ],
+    "aliases": [
+      "Federal University of Mato Grosso"
+    ]
+  },
+  "26350": {
+    "sigla": "UFGD",
+    "nome_oficial": "Universidade Federal da Grande Dourados",
+    "openalex_institution_ids": [
+      "I187420256"
+    ],
+    "aliases": [
+      "Federal University of Grande Dourados"
+    ]
+  },
+  "26453": {
+    "sigla": "UFJ",
+    "nome_oficial": "Universidade Federal de Jataí",
+    "openalex_institution_ids": [
+      "I4210090392"
+    ],
+    "aliases": [
+      "Federal University of Jataí"
+    ]
+  },
+  "26452": {
+    "sigla": "UFCAT",
+    "nome_oficial": "Universidade Federal de Catalão",
+    "openalex_institution_ids": [
+      "I4387156084"
+    ],
+    "aliases": [
+      "Federal University of Catalão"
+    ]
+  },
+  "26454": {
+    "sigla": "UFR",
+    "nome_oficial": "Universidade Federal de Rondonópolis",
+    "openalex_institution_ids": [
+      "I4396570648"
+    ],
+    "aliases": [
+      "Federal University of Rondonópolis"
+    ]
+  },
+  "26242": {
+    "sigla": "UFPE",
+    "nome_oficial": "Universidade Federal de Pernambuco",
+    "openalex_institution_ids": [
+      "I25112270"
+    ],
+    "aliases": [
+      "Federal University of Pernambuco"
+    ]
+  },
+  "26240": {
+    "sigla": "UFPB",
+    "nome_oficial": "Universidade Federal da Paraíba",
+    "openalex_institution_ids": [
+      "I169045520"
+    ],
+    "aliases": [
+      "Federal University of Paraíba"
+    ]
+  },
+  "26233": {
+    "sigla": "UFC",
+    "nome_oficial": "Universidade Federal do Ceará",
+    "openalex_institution_ids": [
+      "I243754102"
+    ],
+    "aliases": [
+      "Federal University of Ceará"
+    ]
+  },
+  "26243": {
+    "sigla": "UFRN",
+    "nome_oficial": "Universidade Federal do Rio Grande do Norte",
+    "openalex_institution_ids": [
+      "I35046152"
+    ],
+    "aliases": [
+      "Federal University of Rio Grande do Norte"
+    ]
+  },
+  "26232": {
+    "sigla": "UFBA",
+    "nome_oficial": "Universidade Federal da Bahia",
+    "openalex_institution_ids": [
+      "I126158947"
+    ],
+    "aliases": [
+      "Federal University of Bahia"
+    ]
+  },
+  "26281": {
+    "sigla": "UFS",
+    "nome_oficial": "Universidade Federal de Sergipe",
+    "openalex_institution_ids": [
+      "I190085865"
+    ],
+    "aliases": [
+      "Federal University of Sergipe"
+    ]
+  },
+  "26248": {
+    "sigla": "UFRPE",
+    "nome_oficial": "Universidade Federal Rural de Pernambuco",
+    "openalex_institution_ids": [
+      "I62921916"
+    ],
+    "aliases": [
+      "Federal Rural University of Pernambuco"
+    ]
+  },
+  "26252": {
+    "sigla": "UFCG",
+    "nome_oficial": "Universidade Federal de Campina Grande",
+    "openalex_institution_ids": [
+      "I41455075"
+    ],
+    "aliases": [
+      "Federal University of Campina Grande"
+    ]
+  },
+  "26279": {
+    "sigla": "UFPI",
+    "nome_oficial": "Universidade Federal do Piauí",
+    "openalex_institution_ids": [
+      "I3121799822"
+    ],
+    "aliases": [
+      "Federal University of Piauí"
+    ]
+  },
+  "26231": {
+    "sigla": "UFAL",
+    "nome_oficial": "Universidade Federal de Alagoas",
+    "openalex_institution_ids": [
+      "I79889768"
+    ],
+    "aliases": [
+      "Federal University of Alagoas"
+    ]
+  },
+  "26272": {
+    "sigla": "UFMA",
+    "nome_oficial": "Universidade Federal do Maranhão",
+    "openalex_institution_ids": [
+      "I47327664"
+    ],
+    "aliases": [
+      "Federal University of Maranhão"
+    ]
+  },
+  "26264": {
+    "sigla": "UFERSA",
+    "nome_oficial": "Universidade Federal Rural do Semi-Árido",
+    "openalex_institution_ids": [
+      "I84554738"
+    ],
+    "aliases": [
+      "Federal Rural University of the Semi-Arid Region"
+    ]
+  },
+  "26351": {
+    "sigla": "UFRB",
+    "nome_oficial": "Universidade Federal do Recôncavo da Bahia",
+    "openalex_institution_ids": [
+      "I129192303"
+    ],
+    "aliases": [
+      "Federal University of Recôncavo da Bahia"
+    ]
+  },
+  "26230": {
+    "sigla": "UNIVASF",
+    "nome_oficial": "Universidade Federal do Vale do São Francisco",
+    "openalex_institution_ids": [
+      "I59530521"
+    ],
+    "aliases": [
+      "Federal University of the São Francisco Valley"
+    ]
+  },
+  "26442": {
+    "sigla": "UNILAB",
+    "nome_oficial": "Universidade da Integração Internacional da Lusofonia Afro-Brasileira",
+    "openalex_institution_ids": [
+      "I3130695932"
+    ],
+    "aliases": [
+      "University for International Integration of the Afro-Brazilian Lusophony"
+    ]
+  },
+  "26449": {
+    "sigla": "UFCA",
+    "nome_oficial": "Universidade Federal do Cariri",
+    "openalex_institution_ids": [
+      "I4210090750"
+    ],
+    "aliases": [
+      "Federal University of Cariri"
+    ]
+  },
+  "26450": {
+    "sigla": "UFSB",
+    "nome_oficial": "Universidade Federal do Sul da Bahia",
+    "openalex_institution_ids": [
+      "I4210096578"
+    ],
+    "aliases": [
+      "Federal University of Southern Bahia"
+    ]
+  },
+  "26447": {
+    "sigla": "UFOB",
+    "nome_oficial": "Universidade Federal do Oeste da Bahia",
+    "openalex_institution_ids": [
+      "I2802951768"
+    ],
+    "aliases": [
+      "Federal University of Western Bahia"
+    ]
+  },
+  "26455": {
+    "sigla": "UFDPar",
+    "nome_oficial": "Universidade Federal do Delta do Parnaíba",
+    "openalex_institution_ids": [
+      "I4387153031"
+    ],
+    "aliases": [
+      "Federal University of Delta do Parnaíba"
+    ]
+  },
+  "26456": {
+    "sigla": "UFAPE",
+    "nome_oficial": "Universidade Federal do Agreste de Pernambuco",
+    "openalex_institution_ids": [
+      "I4387153859"
+    ],
+    "aliases": [
+      "Federal University of Agreste of Pernambuco"
+    ]
+  },
+  "26239": {
+    "sigla": "UFPA",
+    "nome_oficial": "Universidade Federal do Pará",
+    "openalex_institution_ids": [
+      "I59606676"
+    ],
+    "aliases": [
+      "Federal University of Pará"
+    ]
+  },
+  "26270": {
+    "sigla": "UFAM",
+    "nome_oficial": "Universidade Federal do Amazonas",
+    "openalex_institution_ids": [
+      "I62885914"
+    ],
+    "aliases": [
+      "Federal University of Amazonas"
+    ]
+  },
+  "26251": {
+    "sigla": "UFT",
+    "nome_oficial": "Universidade Federal do Tocantins",
+    "openalex_institution_ids": [
+      "I41458283"
+    ],
+    "aliases": [
+      "Federal University of Tocantins"
+    ]
+  },
+  "26268": {
+    "sigla": "UNIR",
+    "nome_oficial": "Universidade Federal de Rondônia",
+    "openalex_institution_ids": [
+      "I123001628"
+    ],
+    "aliases": [
+      "Federal University of Rondônia"
+    ]
+  },
+  "26441": {
+    "sigla": "UFOPA",
+    "nome_oficial": "Universidade Federal do Oeste do Pará",
+    "openalex_institution_ids": [
+      "I1314665148"
+    ],
+    "aliases": [
+      "Federal University of Western Pará"
+    ]
+  },
+  "26253": {
+    "sigla": "UFRA",
+    "nome_oficial": "Universidade Federal Rural da Amazônia",
+    "openalex_institution_ids": [
+      "I3130823459"
+    ],
+    "aliases": [
+      "Federal Rural University of Amazonia"
+    ]
+  },
+  "26275": {
+    "sigla": "UFAC",
+    "nome_oficial": "Universidade Federal do Acre",
+    "openalex_institution_ids": [
+      "I1317776637"
+    ],
+    "aliases": [
+      "Federal University of Acre"
+    ]
+  },
+  "26286": {
+    "sigla": "UNIFAP",
+    "nome_oficial": "Universidade Federal do Amapá",
+    "openalex_institution_ids": [
+      "I4210135412"
+    ],
+    "aliases": [
+      "Federal University of Amapá"
+    ]
+  },
+  "26250": {
+    "sigla": "UFRR",
+    "nome_oficial": "Universidade Federal de Roraima",
+    "openalex_institution_ids": [
+      "I4210144834"
+    ],
+    "aliases": [
+      "Federal University of Roraima"
+    ]
+  },
+  "26448": {
+    "sigla": "UNIFESSPA",
+    "nome_oficial": "Universidade Federal do Sul e Sudeste do Pará",
+    "openalex_institution_ids": [
+      "I3129508524"
+    ],
+    "aliases": [
+      "Federal University of Southern and Southeastern Pará"
+    ]
+  },
+  "26457": {
+    "sigla": "UFNT",
+    "nome_oficial": "Universidade Federal do Norte do Tocantins",
+    "openalex_institution_ids": [
+      "I4387152431"
+    ],
+    "aliases": [
+      "Federal University of Northern Tocantins"
+    ]
+  },
+  "26245": {
+    "sigla": "UFRJ",
+    "nome_oficial": "Universidade Federal do Rio de Janeiro",
+    "openalex_institution_ids": [
+      "I122140584"
+    ],
+    "aliases": [
+      "Federal University of Rio de Janeiro"
+    ]
+  },
+  "26238": {
+    "sigla": "UFMG",
+    "nome_oficial": "Universidade Federal de Minas Gerais",
+    "openalex_institution_ids": [
+      "I110200422"
+    ],
+    "aliases": [
+      "Federal University of Minas Gerais"
+    ]
+  },
+  "26236": {
+    "sigla": "UFF",
+    "nome_oficial": "Universidade Federal Fluminense",
+    "openalex_institution_ids": [
+      "I161127581"
+    ],
+    "aliases": [
+      "Fluminense Federal University"
+    ]
+  },
+  "26262": {
+    "sigla": "UNIFESP",
+    "nome_oficial": "Universidade Federal de São Paulo",
+    "openalex_institution_ids": [
+      "I88273585"
+    ],
+    "aliases": [
+      "Federal University of São Paulo"
+    ]
+  },
+  "26280": {
+    "sigla": "UFSCar",
+    "nome_oficial": "Universidade Federal de São Carlos",
+    "openalex_institution_ids": [
+      "I177909021"
+    ],
+    "aliases": [
+      "Federal University of São Carlos"
+    ]
+  },
+  "26282": {
+    "sigla": "UFV",
+    "nome_oficial": "Universidade Federal de Viçosa",
+    "openalex_institution_ids": [
+      "I146165071"
+    ],
+    "aliases": [
+      "Federal University of Viçosa"
+    ]
+  },
+  "26234": {
+    "sigla": "UFES",
+    "nome_oficial": "Universidade Federal do Espírito Santo",
+    "openalex_institution_ids": [
+      "I51235708"
+    ],
+    "aliases": [
+      "Federal University of Espírito Santo"
+    ]
+  },
+  "26274": {
+    "sigla": "UFU",
+    "nome_oficial": "Universidade Federal de Uberlândia",
+    "openalex_institution_ids": [
+      "I80850581"
+    ],
+    "aliases": [
+      "Federal University of Uberlândia"
+    ]
+  },
+  "26237": {
+    "sigla": "UFJF",
+    "nome_oficial": "Universidade Federal de Juiz de Fora",
+    "openalex_institution_ids": [
+      "I101100930"
+    ],
+    "aliases": [
+      "Federal University of Juiz de Fora"
+    ]
+  },
+  "26269": {
+    "sigla": "UNIRIO",
+    "nome_oficial": "Universidade Federal do Estado do Rio de Janeiro",
+    "openalex_institution_ids": [
+      "I83648350"
+    ],
+    "aliases": [
+      "Federal University of the State of Rio de Janeiro"
+    ]
+  },
+  "26263": {
+    "sigla": "UFLA",
+    "nome_oficial": "Universidade Federal de Lavras",
+    "openalex_institution_ids": [
+      "I1315085146"
+    ],
+    "aliases": [
+      "Federal University of Lavras"
+    ]
+  },
+  "26352": {
+    "sigla": "UFABC",
+    "nome_oficial": "Universidade Federal do ABC",
+    "openalex_institution_ids": [
+      "I71715416"
+    ],
+    "aliases": [
+      "Federal University of ABC"
+    ]
+  },
+  "26249": {
+    "sigla": "UFRRJ",
+    "nome_oficial": "Universidade Federal Rural do Rio de Janeiro",
+    "openalex_institution_ids": [
+      "I161460629"
+    ],
+    "aliases": [
+      "Federal Rural University of Rio de Janeiro"
+    ]
+  },
+  "26277": {
+    "sigla": "UFOP",
+    "nome_oficial": "Universidade Federal de Ouro Preto",
+    "openalex_institution_ids": [
+      "I10824318"
+    ],
+    "aliases": [
+      "Federal University of Ouro Preto"
+    ]
+  },
+  "26285": {
+    "sigla": "UFSJ",
+    "nome_oficial": "Universidade Federal de São João del-Rei",
+    "openalex_institution_ids": [
+      "I166595947"
+    ],
+    "aliases": [
+      "Federal University of São João del-Rei"
+    ]
+  },
+  "26255": {
+    "sigla": "UFVJM",
+    "nome_oficial": "Universidade Federal dos Vales do Jequitinhonha e Mucuri",
+    "openalex_institution_ids": [
+      "I4210118133"
+    ],
+    "aliases": [
+      "Federal University of the Jequitinhonha and Mucuri Valleys"
+    ]
+  },
+  "26254": {
+    "sigla": "UFTM",
+    "nome_oficial": "Universidade Federal do Triângulo Mineiro",
+    "openalex_institution_ids": [
+      "I43526919"
+    ],
+    "aliases": [
+      "Federal University of Triângulo Mineiro"
+    ]
+  },
+  "26260": {
+    "sigla": "UNIFAL-MG",
+    "nome_oficial": "Universidade Federal de Alfenas",
+    "openalex_institution_ids": [
+      "I23925101"
+    ],
+    "aliases": [
+      "Federal University of Alfenas"
+    ]
+  },
+  "26261": {
+    "sigla": "UNIFEI",
+    "nome_oficial": "Universidade Federal de Itajubá",
+    "openalex_institution_ids": [
+      "I8165072"
+    ],
+    "aliases": [
+      "Federal University of Itajubá"
+    ]
+  },
+  "26244": {
+    "sigla": "UFRGS",
+    "nome_oficial": "Universidade Federal do Rio Grande do Sul",
+    "openalex_institution_ids": [
+      "I130442723"
+    ],
+    "aliases": [
+      "Federal University of Rio Grande do Sul"
+    ]
+  },
+  "26246": {
+    "sigla": "UFSC",
+    "nome_oficial": "Universidade Federal de Santa Catarina",
+    "openalex_institution_ids": [
+      "I4104125"
+    ],
+    "aliases": [
+      "Federal University of Santa Catarina"
+    ]
+  },
+  "26241": {
+    "sigla": "UFPR",
+    "nome_oficial": "Universidade Federal do Paraná",
+    "openalex_institution_ids": [
+      "I52418104"
+    ],
+    "aliases": [
+      "Federal University of Paraná"
+    ]
+  },
+  "26247": {
+    "sigla": "UFSM",
+    "nome_oficial": "Universidade Federal de Santa Maria",
+    "openalex_institution_ids": [
+      "I33501960"
+    ],
+    "aliases": [
+      "Federal University of Santa Maria"
+    ]
+  },
+  "26258": {
+    "sigla": "UTFPR",
+    "nome_oficial": "Universidade Tecnológica Federal do Paraná",
+    "openalex_institution_ids": [
+      "I1283613182"
+    ],
+    "aliases": [
+      "Federal University of Technology – Paraná"
+    ]
+  },
+  "26278": {
+    "sigla": "UFPel",
+    "nome_oficial": "Universidade Federal de Pelotas",
+    "openalex_institution_ids": [
+      "I169248161"
+    ],
+    "aliases": [
+      "Federal University of Pelotas"
+    ]
+  },
+  "26273": {
+    "sigla": "FURG",
+    "nome_oficial": "Universidade Federal do Rio Grande",
+    "openalex_institution_ids": [
+      "I126460647"
+    ],
+    "aliases": [
+      "Federal University of Rio Grande"
+    ]
+  },
+  "26266": {
+    "sigla": "UNIPAMPA",
+    "nome_oficial": "Universidade Federal do Pampa",
+    "openalex_institution_ids": [
+      "I72872986"
+    ],
+    "aliases": [
+      "Federal University of Pampa"
+    ]
+  },
+  "26440": {
+    "sigla": "UFFS",
+    "nome_oficial": "Universidade Federal da Fronteira Sul",
+    "openalex_institution_ids": [
+      "I3130004620"
+    ],
+    "aliases": [
+      "Federal University of Fronteira Sul",
+      "Federal University of the Southern Frontier"
+    ]
+  },
+  "26284": {
+    "sigla": "UFCSPA",
+    "nome_oficial": "Universidade Federal de Ciências da Saúde de Porto Alegre",
+    "openalex_institution_ids": [
+      "I134363262"
+    ],
+    "aliases": [
+      "Federal University of Health Sciences of Porto Alegre"
+    ]
+  },
+  "26267": {
+    "sigla": "UNILA",
+    "nome_oficial": "Universidade Federal da Integração Latino-Americana",
+    "openalex_institution_ids": [
+      "I165972669"
+    ],
+    "aliases": [
+      "Federal University of Latin American Integration"
+    ]
+  }
+}

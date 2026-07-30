@@ -12,6 +12,10 @@ from .trabalhos_openalex import (
     validar_arquivos_trabalhos,
 )
 
+from .associacao_openalex import (
+    associar_professores_openalex,
+)
+
 
 OPCOES_MENU_TRABALHOS = {
     "1": (
@@ -19,6 +23,9 @@ OPCOES_MENU_TRABALHOS = {
     ),
     "2": (
         "Processar trabalhos de todas as regiões"
+    ),
+    "3": (
+        "Associar professores a perfis OpenAlex"
     ),
     "0": (
         "Voltar ao menu principal"
@@ -50,6 +57,9 @@ def executar_menu_trabalhos() -> None:
 
             elif opcao == "2":
                 processar_arquivos()
+
+            elif opcao == "3":
+                associar_professores()
 
             else:
                 print(
@@ -132,6 +142,31 @@ def processar_arquivos() -> None:
         resultado
     )
 
+
+def associar_professores() -> None:
+    config = carregar_configuracao()
+
+    forcar = confirmar(
+        "Deseja substituir as associações "
+        "OpenAlex existentes?"
+    )
+
+    print(
+        "\nAssociando professores "
+        "a perfis OpenAlex..."
+    )
+
+    resultado = (
+        associar_professores_openalex(
+            config=config,
+            forcar=forcar,
+        )
+    )
+
+    mostrar_resumo(
+        resultado
+    )
+    
 
 def confirmar(
     mensagem: str,

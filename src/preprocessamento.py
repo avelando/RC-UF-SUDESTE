@@ -8,17 +8,13 @@ from typing import Any, TextIO
 
 from .configuracao import Configuracao
 from .util import (
+    EscritorJsonlAtomico,
     ler_jsonl,
     salvar_json_atomico,
 )
 
 
 class EscritorJsonFormatado:
-    """
-    Escreve um arquivo JSON formatado sem carregar
-    todos os professores simultaneamente na memória.
-    """
-
     def __init__(
         self,
         caminho_final: Path,
@@ -185,6 +181,11 @@ def gerar_historico_preprocessado(
         / "geral.json"
     )
 
+    caminho_geral_jsonl = (
+        pasta_saida
+        / "geral.jsonl"
+    )
+
     if (
         manifesto_path.exists()
         and not forcar
@@ -207,6 +208,8 @@ def gerar_historico_preprocessado(
             == "concluida"
             and caminho_geral.exists()
             and caminho_geral.stat().st_size > 0
+            and caminho_geral_jsonl.exists()
+            and caminho_geral_jsonl.stat().st_size > 0
         )
 
         if resultado_valido:
@@ -241,6 +244,12 @@ def gerar_historico_preprocessado(
         )
     )
 
+    escritor_geral_jsonl = (
+        EscritorJsonlAtomico(
+            caminho_geral_jsonl
+        )
+    )
+
     escritores_uf: dict[
         str,
         EscritorJsonFormatado,
@@ -250,6 +259,7 @@ def gerar_historico_preprocessado(
 
     try:
         escritor_geral.abrir()
+        escritor_geral_jsonl.abrir()
 
         for registro in ler_jsonl(
             caminho_origem
@@ -269,6 +279,10 @@ def gerar_historico_preprocessado(
                 nomes_omitidos_por_ambiguidade += 1
 
             escritor_geral.escrever(
+                preprocessado
+            )
+
+            escritor_geral_jsonl.escrever(
                 preprocessado
             )
 
@@ -336,6 +350,7 @@ def gerar_historico_preprocessado(
                 )
 
         escritor_geral.concluir()
+        escritor_geral_jsonl.concluir()
 
         for escritor in (
             escritores_uf.values()
@@ -344,6 +359,7 @@ def gerar_historico_preprocessado(
 
     except Exception:
         escritor_geral.cancelar()
+        escritor_geral_jsonl.cancelar()
 
         for escritor in (
             escritores_uf.values()
@@ -376,6 +392,12 @@ def gerar_historico_preprocessado(
 
         "arquivo_geral": str(
             caminho_geral.relative_to(
+                config.raiz
+            )
+        ),
+
+        "arquivo_geral_jsonl": str(
+            caminho_geral_jsonl.relative_to(
                 config.raiz
             )
         ),

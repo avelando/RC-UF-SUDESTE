@@ -23,5 +23,13 @@
     "gerar_saida_brasil": true,
     "gerar_saida_por_uf": true,
     "gerar_saida_por_regiao": true,
-    "falhar_se_ano_incompleto": true
+    "falhar_se_ano_incompleto": true,
+    "associacao_openalex": {
+        "minimo_trabalhos_ancora": 2,
+        "minimo_anos_distintos_ancora": 2,
+        "amplitude_minima_anos_sem_autoria_correspondente": 3,
+        "exigir_author_id_exclusivo": true,
+        "rejeitar_multiplos_orcids_por_author_id": true,
+        "rejeitar_author_id_nulo_openalex": true
+    }
 }

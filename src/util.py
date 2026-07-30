@@ -318,6 +318,84 @@ def ler_jsonl(
                 ) from erro
 
 
+class EscritorJsonlAtomico:
+    """
+    Escreve um arquivo JSONL usando um arquivo
+    temporário .part.
+
+    O arquivo final somente é publicado depois
+    que toda a escrita termina corretamente.
+    """
+
+    def __init__(
+        self,
+        caminho_final: Path,
+    ) -> None:
+        self.caminho_final = caminho_final
+
+        self.caminho_temporario = (
+            caminho_final.with_suffix(
+                caminho_final.suffix
+                + ".part"
+            )
+        )
+
+        self.arquivo: TextIO | None = None
+        self.quantidade = 0
+
+    def abrir(self) -> None:
+        self.caminho_final.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        self.arquivo = (
+            self.caminho_temporario.open(
+                "w",
+                encoding="utf-8",
+                newline="\n",
+            )
+        )
+
+    def escrever(
+        self,
+        registro: dict[str, Any],
+    ) -> None:
+        if self.arquivo is None:
+            raise RuntimeError(
+                "O escritor JSONL não foi aberto."
+            )
+
+        self.arquivo.write(
+            json.dumps(
+                registro,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        )
+
+        self.arquivo.write("\n")
+        self.quantidade += 1
+
+    def concluir(self) -> None:
+        if self.arquivo is not None:
+            self.arquivo.close()
+            self.arquivo = None
+
+        self.caminho_temporario.replace(
+            self.caminho_final
+        )
+
+    def cancelar(self) -> None:
+        if self.arquivo is not None:
+            self.arquivo.close()
+            self.arquivo = None
+
+        self.caminho_temporario.unlink(
+            missing_ok=True
+        )
+
+        
 class EscritorJsonlParticionado(
     AbstractContextManager["EscritorJsonlParticionado"]
 ):
