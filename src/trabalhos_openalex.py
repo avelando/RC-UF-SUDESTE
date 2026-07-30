@@ -16,6 +16,15 @@ from .util import (
     salvar_json_atomico,
 )
 
+from .esquema_trabalhos_openalex import (
+    COLUNAS_OBRIGATORIAS,
+    COLUNAS_RECOMENDADAS,
+    atualizar_estatisticas,
+    finalizar_estatisticas,
+    pontuar_registro,
+    transformar_trabalho,
+)
+
 
 REGIOES_TRABALHOS: dict[str, dict[str, str]] = {
     "CO": {
@@ -317,13 +326,13 @@ def validar_arquivos_trabalhos(
             for coluna in cabecalho
         }
 
-        obrigatorias = {
-            "AUTHOR",
-            "TITLE",
-        }
-
         ausentes = sorted(
-            obrigatorias
+            COLUNAS_OBRIGATORIAS
+            - cabecalho_normalizado
+        )
+
+        recomendadas_ausentes = sorted(
+            COLUNAS_RECOMENDADAS
             - cabecalho_normalizado
         )
 
@@ -342,10 +351,24 @@ def validar_arquivos_trabalhos(
             "colunas_obrigatorias_ausentes": (
                 ausentes
             ),
+
+            "colunas_recomendadas_ausentes": (
+                recomendadas_ausentes
+            ),
+
+            "estrutura_autor_instituicao_preservada": (
+                False
+            ),
         }
 
         if ausentes:
             resultado["status"] = "erro"
+
+        elif (
+            recomendadas_ausentes
+            and resultado["status"] == "ok"
+        ):
+            resultado["status"] = "aviso"
 
     if faltando:
         resultado["status"] = "incompleto"
@@ -531,6 +554,13 @@ def processar_trabalhos_openalex(
                         "arquivo_origem": (
                             dados["entrada"]
                         ),
+                        "versao_esquema": 2,
+
+                        "observacao_regiao": (
+                            "A região identifica o arquivo de "
+                            "origem da exportação e não prova "
+                            "a afiliação individual de cada autor."
+                        ),
                     },
                 )
             )
@@ -553,7 +583,7 @@ def processar_trabalhos_openalex(
                 )
             ):
                 registro = (
-                    _transformar_trabalho(
+                    transformar_trabalho(
                         linha
                     )
                 )
@@ -562,7 +592,7 @@ def processar_trabalhos_openalex(
                     registro
                 )
 
-                _atualizar_estatisticas(
+                atualizar_estatisticas(
                     estatisticas,
                     registro,
                 )
@@ -576,7 +606,7 @@ def processar_trabalhos_openalex(
                         ),
                         registro=registro,
                         score=(
-                            _pontuar_registro(
+                            pontuar_registro(
                                 registro
                             )
                         ),
@@ -617,7 +647,7 @@ def processar_trabalhos_openalex(
                 )
 
             resumo = (
-                _finalizar_estatisticas(
+                finalizar_estatisticas(
                     estatisticas
                 )
             )
@@ -662,6 +692,13 @@ def processar_trabalhos_openalex(
                 {
                     "tipo_arquivo": (
                         "trabalhos_openalex_geral"
+                    ),
+                    "versao_esquema": 2,
+
+                    "limitacao_estrutural": (
+                        "A exportação CSV não preserva o "
+                        "vínculo individual entre cada autor "
+                        "e suas instituições."
                     ),
                     "regioes_processadas": [
                         dados["nome"]
@@ -722,7 +759,7 @@ def processar_trabalhos_openalex(
             }
 
             registro[
-                "regioes_origem"
+                "regioes_dos_arquivos_origem"
             ] = [
                 REGIOES_TRABALHOS[
                     codigo
@@ -736,13 +773,13 @@ def processar_trabalhos_openalex(
                 registro
             )
 
-            _atualizar_estatisticas(
+            atualizar_estatisticas(
                 estatisticas_geral,
                 registro,
             )
 
         resumo_geral = (
-            _finalizar_estatisticas(
+            finalizar_estatisticas(
                 estatisticas_geral
             )
         )
@@ -779,6 +816,18 @@ def processar_trabalhos_openalex(
 
         manifesto = {
             "status": "concluida",
+
+            "versao_esquema": 2,
+
+            "vinculo_autor_instituicao_preservado_no_csv": (
+                False
+            ),
+
+            "observacao_metodologica": (
+                "Autores, Author IDs e ORCIDs foram "
+                "alinhados por posição. Instituições "
+                "permanecem como lista global do trabalho."
+            ),
 
             "pasta_entrada": str(
                 pasta_entrada.relative_to(
@@ -1072,10 +1121,7 @@ def _iterar_csv_normalizado(
         )
 
         ausentes = sorted(
-            {
-                "AUTHOR",
-                "TITLE",
-            }
+            COLUNAS_OBRIGATORIAS
             - existentes
         )
 
@@ -1115,375 +1161,6 @@ def _iterar_csv_normalizado(
                 )
 
             yield normalizada
-
-
-def _transformar_trabalho(
-    linha: dict[str, str],
-) -> dict[str, Any]:
-    autores, ids_autores = (
-        _alinhar_autores(
-            _dividir_pipe(
-                _valor(
-                    linha,
-                    "AUTHOR",
-                    "AUTHORS",
-                )
-            ),
-            _dividir_pipe(
-                _valor(
-                    linha,
-                    "AUTHOR_IDS",
-                    "AUTHORS_IDS",
-                    "AUTHOR_ID",
-                )
-            ),
-        )
-    )
-
-    instituicoes = (
-        _alinhar_instituicoes(
-            _dividir_pipe(
-                _valor(
-                    linha,
-                    "INSTITUTION",
-                    "INSTITUTIONS",
-                )
-            ),
-            _dividir_pipe(
-                _valor(
-                    linha,
-                    "INSTITUTION_IDS",
-                    "INSTITUTIONS_IDS",
-                    "INSTITUTION_ID",
-                )
-            ),
-        )
-    )
-
-    quantidade_com_id = sum(
-        identificador != SEM_ID_AUTOR
-        for identificador in ids_autores
-    )
-
-    quantidade_sem_id = (
-        len(ids_autores)
-        - quantidade_com_id
-    )
-
-    work_id = (
-        _normalizar_openalex_id(
-            _valor(
-                linha,
-                "WORK_ID",
-                "OPENALEX_WORK_ID",
-            ),
-            prefixo="W",
-        )
-    )
-
-    return {
-        "openalex_work_id": (
-            work_id or None
-        ),
-
-        "titulo": (
-            _valor(
-                linha,
-                "TITLE",
-                "WORK_TITLE",
-            )
-            or None
-        ),
-
-        "autores": autores,
-
-        "ids_autores_openalex": (
-            ids_autores
-        ),
-
-        "instituicoes": (
-            instituicoes
-        ),
-
-        "situacao_ids_autores": (
-            _situacao_ids_autores(
-                quantidade_autores=(
-                    len(autores)
-                ),
-                quantidade_com_id=(
-                    quantidade_com_id
-                ),
-                quantidade_sem_id=(
-                    quantidade_sem_id
-                ),
-            )
-        ),
-    }
-
-
-def _alinhar_autores(
-    nomes: list[str],
-    ids: list[str],
-) -> tuple[
-    list[str],
-    list[str],
-]:
-    autores: list[str] = []
-    ids_saida: list[str] = []
-
-    quantidade = max(
-        len(nomes),
-        len(ids),
-    )
-
-    for indice in range(
-        quantidade
-    ):
-        nome = (
-            nomes[indice].strip()
-            if indice < len(nomes)
-            else ""
-        )
-
-        id_bruto = (
-            ids[indice].strip()
-            if indice < len(ids)
-            else ""
-        )
-
-        identificador = (
-            _normalizar_openalex_id(
-                id_bruto,
-                prefixo="A",
-            )
-        )
-
-        if not nome and not identificador:
-            continue
-
-        autores.append(
-            nome
-            or AUTOR_NAO_INFORMADO
-        )
-
-        ids_saida.append(
-            identificador
-            or SEM_ID_AUTOR
-        )
-
-    return autores, ids_saida
-
-
-def _alinhar_instituicoes(
-    nomes: list[str],
-    ids: list[str],
-) -> list[dict[str, str]]:
-    resultado: list[
-        dict[str, str]
-    ] = []
-
-    quantidade = max(
-        len(nomes),
-        len(ids),
-    )
-
-    for indice in range(
-        quantidade
-    ):
-        nome = (
-            nomes[indice].strip()
-            if indice < len(nomes)
-            else ""
-        )
-
-        id_bruto = (
-            ids[indice].strip()
-            if indice < len(ids)
-            else ""
-        )
-
-        identificador = (
-            _normalizar_openalex_id(
-                id_bruto,
-                prefixo="I",
-            )
-        )
-
-        if not nome and not identificador:
-            continue
-
-        resultado.append(
-            {
-                "nome": (
-                    nome
-                    or INSTITUICAO_NAO_INFORMADA
-                ),
-
-                "openalex_id": (
-                    identificador
-                    or SEM_ID_INSTITUICAO
-                ),
-            }
-        )
-
-    return resultado
-
-
-def _situacao_ids_autores(
-    *,
-    quantidade_autores: int,
-    quantidade_com_id: int,
-    quantidade_sem_id: int,
-) -> dict[str, Any]:
-    if quantidade_autores == 0:
-        status = "sem_autores"
-
-        mensagem = (
-            "O trabalho não possui "
-            "autores informados."
-        )
-
-    elif quantidade_com_id == 0:
-        status = "nenhum_id"
-
-        mensagem = (
-            "Nenhum autor deste trabalho "
-            "possui OpenAlex ID."
-        )
-
-    elif quantidade_sem_id > 0:
-        status = "ids_parciais"
-
-        mensagem = (
-            "Faltam OpenAlex IDs para "
-            f"{quantidade_sem_id} de "
-            f"{quantidade_autores} autores."
-        )
-
-    else:
-        status = "ids_completos"
-
-        mensagem = (
-            "Todos os autores possuem "
-            "OpenAlex ID."
-        )
-
-    return {
-        "status": status,
-
-        "mensagem": mensagem,
-
-        "quantidade_autores": (
-            quantidade_autores
-        ),
-
-        "quantidade_com_openalex_id": (
-            quantidade_com_id
-        ),
-
-        "quantidade_sem_openalex_id": (
-            quantidade_sem_id
-        ),
-    }
-
-
-def _atualizar_estatisticas(
-    estatisticas: Counter,
-    registro: dict[str, Any],
-) -> None:
-    estatisticas["trabalhos"] += 1
-
-    status = (
-        registro[
-            "situacao_ids_autores"
-        ]["status"]
-    )
-
-    estatisticas[
-        f"status_{status}"
-    ] += 1
-
-    if not registro.get("titulo"):
-        estatisticas[
-            "sem_titulo"
-        ] += 1
-
-    if not registro.get(
-        "openalex_work_id"
-    ):
-        estatisticas[
-            "sem_openalex_work_id"
-        ] += 1
-
-    estatisticas["autores"] += (
-        registro[
-            "situacao_ids_autores"
-        ]["quantidade_autores"]
-    )
-
-    estatisticas[
-        "autores_sem_openalex_id"
-    ] += (
-        registro[
-            "situacao_ids_autores"
-        ]["quantidade_sem_openalex_id"]
-    )
-
-
-def _finalizar_estatisticas(
-    estatisticas: Counter,
-) -> dict[str, int]:
-    return {
-        "trabalhos": (
-            estatisticas["trabalhos"]
-        ),
-
-        "trabalhos_com_ids_completos": (
-            estatisticas[
-                "status_ids_completos"
-            ]
-        ),
-
-        "trabalhos_com_ids_parciais": (
-            estatisticas[
-                "status_ids_parciais"
-            ]
-        ),
-
-        "trabalhos_sem_nenhum_id_autor": (
-            estatisticas[
-                "status_nenhum_id"
-            ]
-        ),
-
-        "trabalhos_sem_autores": (
-            estatisticas[
-                "status_sem_autores"
-            ]
-        ),
-
-        "trabalhos_sem_titulo": (
-            estatisticas[
-                "sem_titulo"
-            ]
-        ),
-
-        "trabalhos_sem_openalex_work_id": (
-            estatisticas[
-                "sem_openalex_work_id"
-            ]
-        ),
-
-        "quantidade_autores": (
-            estatisticas["autores"]
-        ),
-
-        "autores_sem_openalex_id": (
-            estatisticas[
-                "autores_sem_openalex_id"
-            ]
-        ),
-    }
 
 
 def _preparar_banco(
@@ -1618,7 +1295,21 @@ def _chave_trabalho(
     )
 
     if work_id:
-        return f"openalex:{work_id}"
+        return (
+            f"openalex:{work_id}"
+        )
+
+    nomes = [
+        autoria.get(
+            "nome_normalizado"
+        )
+        or ""
+
+        for autoria in registro.get(
+            "autorias",
+            [],
+        )
+    ]
 
     conteudo = "|".join(
         [
@@ -1627,12 +1318,19 @@ def _chave_trabalho(
                 or ""
             ),
 
-            "|".join(
+            str(
                 registro.get(
-                    "autores",
-                    [],
+                    "data_publicacao"
                 )
+                or ""
             ),
+
+            str(
+                registro.get("doi")
+                or ""
+            ),
+
+            "|".join(nomes),
         ]
     )
 
@@ -1641,113 +1339,6 @@ def _chave_trabalho(
     ).hexdigest()
 
     return f"hash:{digest}"
-
-
-def _pontuar_registro(
-    registro: dict[str, Any],
-) -> int:
-    ids_autores = sum(
-        identificador != SEM_ID_AUTOR
-        for identificador in (
-            registro.get(
-                "ids_autores_openalex",
-                [],
-            )
-        )
-    )
-
-    ids_instituicoes = sum(
-        instituicao.get(
-            "openalex_id"
-        )
-        != SEM_ID_INSTITUICAO
-
-        for instituicao in (
-            registro.get(
-                "instituicoes",
-                [],
-            )
-        )
-    )
-
-    return (
-        ids_autores * 100
-        + ids_instituicoes * 10
-        + int(
-            bool(
-                registro.get("titulo")
-            )
-        )
-        + int(
-            bool(
-                registro.get(
-                    "openalex_work_id"
-                )
-            )
-        )
-    )
-
-
-def _normalizar_openalex_id(
-    valor: str,
-    *,
-    prefixo: str,
-) -> str:
-    texto = str(
-        valor or ""
-    ).strip()
-
-    if not texto:
-        return ""
-
-    texto = (
-        texto.rstrip("/")
-        .split("/")[-1]
-        .strip()
-    )
-
-    if (
-        len(texto) >= 2
-        and texto[0].upper()
-        == prefixo.upper()
-        and texto[1:].isdigit()
-    ):
-        return (
-            prefixo.upper()
-            + texto[1:]
-        )
-
-    return texto
-
-
-def _dividir_pipe(
-    valor: str,
-) -> list[str]:
-    if valor is None or valor == "":
-        return []
-
-    return [
-        parte.strip()
-        for parte in valor.split("|")
-    ]
-
-
-def _valor(
-    linha: dict[str, str],
-    *nomes: str,
-) -> str:
-    for nome in nomes:
-        valor = linha.get(
-            normalizar_cabecalho(
-                nome
-            ),
-            "",
-        )
-
-        if valor:
-            return valor
-
-    return ""
 
 
 def _configurar_limite_csv() -> None:
