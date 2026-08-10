@@ -10,14 +10,10 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .configuracao import Configuracao
-from .util import EscritorJsonlAtomico, ler_json, ler_jsonl, salvar_json_atomico
+from .util import ler_json, ler_jsonl, salvar_json_atomico
 
 ARQUIVOS_SAIDA = {
-    "associacoes_conservadoras.jsonl",
-    "candidatos_evidencia_insuficiente.jsonl",
-    "rejeitados_ambiguos.jsonl",
-    "trabalhos_professores.jsonl",
-    "perfis_orcid_candidatos.jsonl",
+    "associacoes_professores_openalex.json",
     "manifest.json",
 }
 
@@ -120,27 +116,7 @@ def associar_professores_openalex(
     mapeamento = _carregar_mapeamento_universidades(config)
     conexao = sqlite3.connect(pasta_temporaria / "associacao.sqlite3")
 
-    escritores = {
-        "aceitas": EscritorJsonlAtomico(
-            pasta_publicacao / "associacoes_conservadoras.jsonl"
-        ),
-        "candidatos": EscritorJsonlAtomico(
-            pasta_publicacao / "candidatos_evidencia_insuficiente.jsonl"
-        ),
-        "rejeitados": EscritorJsonlAtomico(
-            pasta_publicacao / "rejeitados_ambiguos.jsonl"
-        ),
-        "trabalhos": EscritorJsonlAtomico(
-            pasta_publicacao / "trabalhos_professores.jsonl"
-        ),
-        "orcids": EscritorJsonlAtomico(
-            pasta_publicacao / "perfis_orcid_candidatos.jsonl"
-        ),
-    }
-
     try:
-        for escritor in escritores.values():
-            escritor.abrir()
 
         _preparar_banco(conexao)
         quantidade_professores = _carregar_professores(
@@ -177,39 +153,96 @@ def associar_professores_openalex(
             contagens[status] += 1
 
             if status == "associacao_conservadora":
-                destino = escritores["aceitas"]
-                author_id = avaliacao["openalex_author_id"]
-                aceitas_por_author_id[author_id] = avaliacao
-                orcid = avaliacao.get("orcid")
+                author_id = avaliacao[
+                    "openalex_author_id"
+                ]
+
+                aceitas_por_author_id[
+                    author_id
+                ] = avaliacao
+
+                conexao.execute(
+                    """
+                    INSERT OR REPLACE INTO
+                    associacoes_aceitas (
+                        id_servidor_portal,
+                        openalex_author_id,
+                        avaliacao_json
+                    )
+                    VALUES (?, ?, ?)
+                    """,
+                    (
+                        professor[
+                            "id_servidor_portal"
+                        ],
+                        author_id,
+                        json.dumps(
+                            avaliacao,
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                        ),
+                    ),
+                )
+
+                orcid = avaliacao.get(
+                    "orcid"
+                )
+
                 if orcid:
-                    anterior = orcid_para_professor.get(orcid)
-                    if anterior and anterior != professor["id_servidor_portal"]:
-                        raise RuntimeError(
-                            f"ORCID {orcid} apareceu em duas associações "
-                            "conservadoras."
+                    anterior = (
+                        orcid_para_professor.get(
+                            orcid
                         )
-                    orcid_para_professor[orcid] = professor["id_servidor_portal"]
-            elif status == "rejeitado_ambiguo":
-                destino = escritores["rejeitados"]
-            else:
-                destino = escritores["candidatos"]
+                    )
 
-            destino.escrever(avaliacao)
+                    if (
+                        anterior
+                        and anterior
+                        != professor[
+                            "id_servidor_portal"
+                        ]
+                    ):
+                        raise RuntimeError(
+                            f"ORCID {orcid} apareceu em "
+                            "duas associações conservadoras."
+                        )
 
-        quantidade_trabalhos = _expandir_trabalhos_por_author_id(
-            caminho_autorias,
-            aceitas_por_author_id,
-            escritores["trabalhos"],
+                    orcid_para_professor[
+                        orcid
+                    ] = professor[
+                        "id_servidor_portal"
+                    ]
+
+        conexao.commit()
+
+        quantidade_trabalhos = (
+            _expandir_trabalhos_por_author_id(
+                caminho_autorias,
+                aceitas_por_author_id,
+                conexao,
+            )
         )
-        quantidade_orcids = _localizar_perfis_fragmentados_orcid(
-            caminho_autorias,
-            aceitas_por_author_id,
-            orcid_para_professor,
-            escritores["orcids"],
+
+        quantidade_orcids = (
+            _localizar_perfis_fragmentados_orcid(
+                caminho_autorias,
+                aceitas_por_author_id,
+                orcid_para_professor,
+                conexao,
+            )
         )
 
-        for escritor in escritores.values():
-            escritor.concluir()
+        caminho_associacoes = (
+            pasta_publicacao
+            / "associacoes_professores_openalex.json"
+        )
+
+        quantidade_professores_exportados = (
+            _gerar_json_final_associacoes(
+                conexao,
+                caminho_associacoes,
+            )
+        )
 
         manifesto = {
             "status": "concluida",
@@ -221,6 +254,10 @@ def associar_professores_openalex(
             ),
             "arquivo_professores": str(caminho_professores.relative_to(config.raiz)),
             "arquivo_autorias": str(caminho_autorias.relative_to(config.raiz)),
+            "arquivo_final": (
+                "associacoes_professores_openalex.json"
+            ),
+
             "parametros": parametros,
             "quantidade_professores_lidos": quantidade_professores,
             "quantidade_autorias_candidatas": quantidade_autorias,
@@ -235,6 +272,9 @@ def associar_professores_openalex(
             "quantidade_professores_sem_candidato": contagens[
                 "sem_candidato_openalex"
             ],
+            "quantidade_professores_exportados": (
+                quantidade_professores_exportados
+            ),
             "quantidade_trabalhos_associados": quantidade_trabalhos,
             "quantidade_perfis_orcid_candidatos": quantidade_orcids,
             "observacao_orcid": (
@@ -249,15 +289,28 @@ def associar_professores_openalex(
         return manifesto
 
     except Exception:
-        for escritor in escritores.values():
-            escritor.cancelar()
         try:
             conexao.close()
+
         except sqlite3.Error:
             pass
-        shutil.rmtree(pasta_temporaria, ignore_errors=True)
-        if _carregar_manifesto_valido(pasta_publicacao) is None:
-            shutil.rmtree(pasta_publicacao, ignore_errors=True)
+
+        shutil.rmtree(
+            pasta_temporaria,
+            ignore_errors=True,
+        )
+
+        if (
+            _carregar_manifesto_valido(
+                pasta_publicacao
+            )
+            is None
+        ):
+            shutil.rmtree(
+                pasta_publicacao,
+                ignore_errors=True,
+            )
+
         raise
 
 
@@ -368,6 +421,40 @@ def _preparar_banco(conexao: sqlite3.Connection) -> None:
         );
         CREATE INDEX idx_perfil_author_id
             ON perfil_author_id(openalex_author_id);
+        CREATE TABLE associacoes_aceitas (
+            id_servidor_portal TEXT PRIMARY KEY,
+            openalex_author_id TEXT NOT NULL UNIQUE,
+            avaliacao_json TEXT NOT NULL
+        );
+
+        CREATE TABLE trabalhos_associados (
+            id_servidor_portal TEXT NOT NULL,
+            openalex_work_id TEXT NOT NULL,
+            data_publicacao TEXT,
+            registro_json TEXT NOT NULL,
+
+            PRIMARY KEY (
+                id_servidor_portal,
+                openalex_work_id
+            )
+        );
+
+        CREATE INDEX idx_trabalhos_associados_professor
+            ON trabalhos_associados(
+                id_servidor_portal,
+                data_publicacao
+            );
+
+        CREATE TABLE perfis_orcid_candidatos (
+            id_servidor_portal TEXT NOT NULL,
+            openalex_author_id_candidato TEXT NOT NULL,
+            registro_json TEXT NOT NULL,
+
+            PRIMARY KEY (
+                id_servidor_portal,
+                openalex_author_id_candidato
+            )
+        );
         """
     )
 
@@ -383,14 +470,48 @@ def _carregar_professores(conexao: sqlite3.Connection, caminho: Path) -> int:
         nome = str(registro.get("nome_principal") or "").strip()
         if not id_servidor:
             continue
-        nome_normalizado = _normalizar_nome(nome)
+        nome_normalizado = _normalizar_nome(
+            nome
+        )
+
+        atuacoes_registro = registro.get(
+            "atuacoes",
+            [],
+        )
+
+        elegivel_inicial = (
+            bool(
+                nome
+                and nome_normalizado
+            )
+            and not bool(
+                registro.get(
+                    "possui_variacao_de_nome",
+                    False,
+                )
+            )
+            and not bool(
+                registro.get(
+                    "nome_compartilhado_com_outros_ids",
+                    False,
+                )
+            )
+            and bool(
+                atuacoes_registro
+            )
+        )
+
         professores.append(
             (
                 id_servidor,
                 nome,
                 nome_normalizado,
-                int(bool(nome and nome_normalizado)),
-                json.dumps(registro, ensure_ascii=False, separators=(",", ":")),
+                int(elegivel_inicial),
+                json.dumps(
+                    registro,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
             )
         )
 
@@ -888,120 +1009,753 @@ def _atuacao_por_codigo(
 
 def _expandir_trabalhos_por_author_id(
     caminho_autorias: Path,
-    aceitas_por_author_id: dict[str, dict[str, Any]],
-    escritor: EscritorJsonlAtomico,
+    aceitas_por_author_id: dict[
+        str,
+        dict[str, Any],
+    ],
+    conexao: sqlite3.Connection,
 ) -> int:
-    quantidade = 0
-    for autoria in ler_jsonl(caminho_autorias):
-        author_id = _normalizar_openalex_id(
-            autoria.get("openalex_author_id"), "A"
+    lote: list[
+        tuple[Any, ...]
+    ] = []
+
+    sql = """
+        INSERT OR REPLACE INTO
+        trabalhos_associados (
+            id_servidor_portal,
+            openalex_work_id,
+            data_publicacao,
+            registro_json
         )
-        associacao = aceitas_por_author_id.get(author_id or "")
+        VALUES (?, ?, ?, ?)
+    """
+
+    for autoria in ler_jsonl(
+        caminho_autorias
+    ):
+        author_id = (
+            _normalizar_openalex_id(
+                autoria.get(
+                    "openalex_author_id"
+                ),
+                "A",
+            )
+        )
+
+        associacao = (
+            aceitas_por_author_id.get(
+                author_id or ""
+            )
+        )
+
         if associacao is None:
             continue
 
-        data_publicacao = autoria.get("data_publicacao")
-        competencia = str(data_publicacao)[:7] if data_publicacao else None
+        work_id = str(
+            autoria.get(
+                "openalex_work_id"
+            )
+            or ""
+        ).strip()
+
+        # Para o arquivo final conservador,
+        # trabalho sem OpenAlex Work ID
+        # não é incluído.
+        if not work_id:
+            continue
+
+        data_publicacao = (
+            autoria.get(
+                "data_publicacao"
+            )
+        )
+
+        competencia = (
+            str(
+                data_publicacao
+            )[:7]
+            if data_publicacao
+            else None
+        )
+
         atuacoes_ativas = [
             atuacao
-            for atuacao in associacao["atuacoes_siape"]
-            if competencia and atuacao["inicio"] <= competencia <= atuacao["fim"]
+            for atuacao in associacao[
+                "atuacoes_siape"
+            ]
+            if (
+                competencia
+                and atuacao["inicio"]
+                <= competencia
+                <= atuacao["fim"]
+            )
         ]
-        escritor.escrever(
+
+        regioes = sorted(
             {
-                "id_servidor_portal": associacao["id_servidor_portal"],
-                "nome_professor": associacao["nome_professor"],
-                "openalex_author_id": author_id,
-                "orcid_associacao": associacao.get("orcid"),
-                "openalex_work_id": autoria.get("openalex_work_id"),
-                "titulo": autoria.get("titulo"),
-                "data_publicacao": data_publicacao,
-                "ano_publicacao": autoria.get("ano_publicacao"),
-                "tipo": autoria.get("tipo"),
-                "doi": autoria.get("doi"),
-                "nome_autor_no_trabalho": autoria.get("nome_autor"),
-                "orcid_no_trabalho": autoria.get("orcid"),
-                "autor_correspondente": autoria.get(
-                    "autor_correspondente", False
-                ),
-                "atuacoes_siape_na_data_publicacao": atuacoes_ativas,
-                "regioes_atribuidas": sorted(
-                    {
-                        item["regiao"]
-                        for item in atuacoes_ativas
-                        if item.get("regiao")
-                    }
-                ),
-                "criterio_autoria": "openalex_author_id_previamente_aceito",
+                item["regiao"]
+                for item in atuacoes_ativas
+                if item.get(
+                    "regiao"
+                )
             }
         )
-        quantidade += 1
-    return quantidade
+
+        registro = {
+            "openalex_work_id": (
+                work_id
+            ),
+
+            "titulo": autoria.get(
+                "titulo"
+            ),
+
+            "data_publicacao": (
+                data_publicacao
+            ),
+
+            "ano_publicacao": (
+                autoria.get(
+                    "ano_publicacao"
+                )
+            ),
+
+            "tipo": autoria.get(
+                "tipo"
+            ),
+
+            "doi": autoria.get(
+                "doi"
+            ),
+
+            "autoria": {
+                "nome_no_trabalho": (
+                    autoria.get(
+                        "nome_autor"
+                    )
+                ),
+
+                "orcid_no_trabalho": (
+                    autoria.get(
+                        "orcid"
+                    )
+                ),
+
+                "autor_correspondente": (
+                    bool(
+                        autoria.get(
+                            "autor_correspondente",
+                            False,
+                        )
+                    )
+                ),
+            },
+
+            "regioes_atribuidas": (
+                regioes
+            ),
+
+            "vinculos_siape_na_data_publicacao": (
+                atuacoes_ativas
+            ),
+
+            "criterio_autoria": (
+                "openalex_author_id_"
+                "previamente_aceito"
+            ),
+        }
+
+        lote.append(
+            (
+                associacao[
+                    "id_servidor_portal"
+                ],
+                work_id,
+                data_publicacao,
+                json.dumps(
+                    registro,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
+            )
+        )
+
+        if len(lote) >= 5000:
+            conexao.executemany(
+                sql,
+                lote,
+            )
+
+            conexao.commit()
+            lote.clear()
+
+    if lote:
+        conexao.executemany(
+            sql,
+            lote,
+        )
+
+        conexao.commit()
+
+    return conexao.execute(
+        """
+        SELECT COUNT(*)
+        FROM trabalhos_associados
+        """
+    ).fetchone()[0]
 
 
 def _localizar_perfis_fragmentados_orcid(
     caminho_autorias: Path,
-    aceitas_por_author_id: dict[str, dict[str, Any]],
-    orcid_para_professor: dict[str, str],
-    escritor: EscritorJsonlAtomico,
+    aceitas_por_author_id: dict[
+        str,
+        dict[str, Any],
+    ],
+    orcid_para_professor: dict[
+        str,
+        str,
+    ],
+    conexao: sqlite3.Connection,
 ) -> int:
-    candidatos: dict[tuple[str, str], dict[str, Any]] = {}
+    candidatos: dict[
+        tuple[str, str],
+        dict[str, Any],
+    ] = {}
+
     associacao_por_professor = {
-        item["id_servidor_portal"]: item for item in aceitas_por_author_id.values()
+        item[
+            "id_servidor_portal"
+        ]: item
+
+        for item in (
+            aceitas_por_author_id.values()
+        )
     }
 
-    for autoria in ler_jsonl(caminho_autorias):
-        orcid = _normalizar_orcid(autoria.get("orcid"))
-        id_servidor = orcid_para_professor.get(orcid or "")
+    for autoria in ler_jsonl(
+        caminho_autorias
+    ):
+        orcid = _normalizar_orcid(
+            autoria.get(
+                "orcid"
+            )
+        )
+
+        id_servidor = (
+            orcid_para_professor.get(
+                orcid or ""
+            )
+        )
+
         if not id_servidor:
             continue
-        associacao = associacao_por_professor[id_servidor]
-        author_id = _normalizar_openalex_id(
-            autoria.get("openalex_author_id"), "A"
+
+        associacao = (
+            associacao_por_professor[
+                id_servidor
+            ]
         )
-        if not author_id or author_id == associacao["openalex_author_id"]:
+
+        author_id = (
+            _normalizar_openalex_id(
+                autoria.get(
+                    "openalex_author_id"
+                ),
+                "A",
+            )
+        )
+
+        if (
+            not author_id
+            or author_id
+            == associacao[
+                "openalex_author_id"
+            ]
+        ):
             continue
 
-        chave = (id_servidor, author_id)
-        candidato = candidatos.setdefault(
-            chave,
-            {
-                "id_servidor_portal": id_servidor,
-                "nome_professor": associacao["nome_professor"],
-                "orcid": orcid,
-                "openalex_author_id_aceito": associacao["openalex_author_id"],
-                "openalex_author_id_candidato": author_id,
-                "nomes_observados": set(),
-                "trabalhos": set(),
-                "anos": set(),
-                "status": "possivel_perfil_openalex_fragmentado",
-                "acao": "nao_mesclar_automaticamente",
-            },
+        chave = (
+            id_servidor,
+            author_id,
         )
-        if autoria.get("nome_autor"):
-            candidato["nomes_observados"].add(autoria["nome_autor"])
-        if autoria.get("openalex_work_id"):
-            candidato["trabalhos"].add(autoria["openalex_work_id"])
-        if autoria.get("ano_publicacao") is not None:
-            candidato["anos"].add(autoria["ano_publicacao"])
 
-    for candidato in sorted(
-        candidatos.values(),
-        key=lambda item: (
-            item["id_servidor_portal"],
-            item["openalex_author_id_candidato"],
-        ),
-    ):
-        escritor.escrever(
-            {
-                **candidato,
-                "nomes_observados": sorted(candidato["nomes_observados"]),
-                "quantidade_trabalhos": len(candidato["trabalhos"]),
-                "openalex_work_ids_amostra": sorted(candidato["trabalhos"])[:20],
-                "anos_observados": sorted(candidato["anos"]),
-            }
+        candidato = (
+            candidatos.setdefault(
+                chave,
+                {
+                    "id_servidor_portal": (
+                        id_servidor
+                    ),
+
+                    "orcid": orcid,
+
+                    "openalex_author_id_aceito": (
+                        associacao[
+                            "openalex_author_id"
+                        ]
+                    ),
+
+                    "openalex_author_id_candidato": (
+                        author_id
+                    ),
+
+                    "nomes_observados": set(),
+
+                    "trabalhos": set(),
+
+                    "anos": set(),
+                },
+            )
         )
-    return len(candidatos)
+
+        nome = autoria.get(
+            "nome_autor"
+        )
+
+        if nome:
+            candidato[
+                "nomes_observados"
+            ].add(nome)
+
+        work_id = autoria.get(
+            "openalex_work_id"
+        )
+
+        if work_id:
+            candidato[
+                "trabalhos"
+            ].add(work_id)
+
+        ano = autoria.get(
+            "ano_publicacao"
+        )
+
+        if ano is not None:
+            candidato[
+                "anos"
+            ].add(ano)
+
+    for candidato in (
+        candidatos.values()
+    ):
+        registro = {
+            "orcid": candidato[
+                "orcid"
+            ],
+
+            "openalex_author_id_aceito": (
+                candidato[
+                    "openalex_author_id_aceito"
+                ]
+            ),
+
+            "openalex_author_id_candidato": (
+                candidato[
+                    "openalex_author_id_candidato"
+                ]
+            ),
+
+            "nomes_observados": sorted(
+                candidato[
+                    "nomes_observados"
+                ]
+            ),
+
+            "quantidade_trabalhos": len(
+                candidato[
+                    "trabalhos"
+                ]
+            ),
+
+            "openalex_work_ids_amostra": (
+                sorted(
+                    candidato[
+                        "trabalhos"
+                    ]
+                )[:20]
+            ),
+
+            "anos_observados": sorted(
+                candidato[
+                    "anos"
+                ]
+            ),
+
+            "status": (
+                "possivel_perfil_openalex_"
+                "fragmentado"
+            ),
+
+            "acao": (
+                "nao_mesclar_automaticamente"
+            ),
+        }
+
+        conexao.execute(
+            """
+            INSERT OR REPLACE INTO
+            perfis_orcid_candidatos (
+                id_servidor_portal,
+                openalex_author_id_candidato,
+                registro_json
+            )
+            VALUES (?, ?, ?)
+            """,
+            (
+                candidato[
+                    "id_servidor_portal"
+                ],
+
+                candidato[
+                    "openalex_author_id_candidato"
+                ],
+
+                json.dumps(
+                    registro,
+                    ensure_ascii=False,
+                    separators=(",", ":"),
+                ),
+            ),
+        )
+
+    conexao.commit()
+
+    return len(
+        candidatos
+    )
+
+
+def _gerar_json_final_associacoes(
+    conexao: sqlite3.Connection,
+    caminho_saida: Path,
+) -> int:
+    temporario = (
+        caminho_saida.with_suffix(
+            caminho_saida.suffix
+            + ".part"
+        )
+    )
+
+    quantidade_professores = 0
+
+    with temporario.open(
+        "w",
+        encoding="utf-8",
+        newline="\n",
+    ) as arquivo:
+        arquivo.write("[\n")
+
+        primeiro = True
+
+        consulta = conexao.execute(
+            """
+            SELECT
+                p.id_servidor_portal,
+                p.nome,
+                p.nome_normalizado,
+                p.registro_json,
+                a.avaliacao_json
+
+            FROM associacoes_aceitas a
+
+            JOIN professores p
+              ON p.id_servidor_portal
+                 = a.id_servidor_portal
+
+            ORDER BY
+                p.nome_normalizado,
+                p.id_servidor_portal
+            """
+        )
+
+        for (
+            id_servidor,
+            nome,
+            nome_normalizado,
+            professor_json,
+            avaliacao_json,
+        ) in consulta:
+            professor_original = (
+                json.loads(
+                    professor_json
+                )
+            )
+
+            avaliacao = json.loads(
+                avaliacao_json
+            )
+
+            ancoras_por_id = {
+                item[
+                    "openalex_work_id"
+                ]: item
+
+                for item in avaliacao.get(
+                    "trabalhos_ancora",
+                    [],
+                )
+
+                if item.get(
+                    "openalex_work_id"
+                )
+            }
+
+            trabalhos: list[
+                dict[str, Any]
+            ] = []
+
+            anos: set[int] = set()
+            regioes: set[str] = set()
+
+            consulta_trabalhos = (
+                conexao.execute(
+                    """
+                    SELECT registro_json
+
+                    FROM trabalhos_associados
+
+                    WHERE
+                        id_servidor_portal = ?
+
+                    ORDER BY
+                        data_publicacao,
+                        openalex_work_id
+                    """,
+                    (
+                        id_servidor,
+                    ),
+                )
+            )
+
+            for (
+                trabalho_json,
+            ) in consulta_trabalhos:
+                trabalho = json.loads(
+                    trabalho_json
+                )
+
+                work_id = trabalho[
+                    "openalex_work_id"
+                ]
+
+                ancora = (
+                    ancoras_por_id.get(
+                        work_id
+                    )
+                )
+
+                trabalho[
+                    "trabalho_ancora"
+                ] = (
+                    ancora is not None
+                )
+
+                if ancora is not None:
+                    trabalho[
+                        "tipo_ancora"
+                    ] = ancora.get(
+                        "tipo_ancora"
+                    )
+
+                    trabalho[
+                        "universidade_ancora"
+                    ] = ancora.get(
+                        "universidade"
+                    )
+
+                ano = trabalho.get(
+                    "ano_publicacao"
+                )
+
+                if isinstance(
+                    ano,
+                    int,
+                ):
+                    anos.add(
+                        ano
+                    )
+
+                for regiao in trabalho.get(
+                    "regioes_atribuidas",
+                    [],
+                ):
+                    if regiao:
+                        regioes.add(
+                            regiao
+                        )
+
+                trabalhos.append(
+                    trabalho
+                )
+
+            perfis_fragmentados = [
+                json.loads(
+                    linha[0]
+                )
+
+                for linha in (
+                    conexao.execute(
+                        """
+                        SELECT registro_json
+
+                        FROM perfis_orcid_candidatos
+
+                        WHERE
+                            id_servidor_portal = ?
+
+                        ORDER BY
+                            openalex_author_id_candidato
+                        """,
+                        (
+                            id_servidor,
+                        ),
+                    )
+                )
+            ]
+
+            registro_final = {
+                "id_servidor_portal": (
+                    id_servidor
+                ),
+
+                "id_pessoa": (
+                    professor_original.get(
+                        "id_pessoa"
+                    )
+                ),
+
+                "nome": nome,
+
+                "nome_normalizado": (
+                    nome_normalizado
+                ),
+
+                "nomes_observados": (
+                    professor_original.get(
+                        "nomes_observados",
+                        [],
+                    )
+                ),
+
+                "openalex": {
+                    "author_id": (
+                        avaliacao[
+                            "openalex_author_id"
+                        ]
+                    ),
+
+                    "orcid": (
+                        avaliacao.get(
+                            "orcid"
+                        )
+                    ),
+                },
+
+                "vinculos_siape": (
+                    avaliacao.get(
+                        "atuacoes_siape",
+                        [],
+                    )
+                ),
+
+                "validacao_associacao": {
+                    "status": (
+                        "associacao_conservadora"
+                    ),
+
+                    "criterios": (
+                        avaliacao.get(
+                            "criterios",
+                            {},
+                        )
+                    ),
+
+                    "quantidade_trabalhos_ancora": (
+                        len(
+                            ancoras_por_id
+                        )
+                    ),
+
+                    "openalex_work_ids_ancora": (
+                        sorted(
+                            ancoras_por_id
+                        )
+                    ),
+                },
+
+                "resumo_trabalhos": {
+                    "quantidade": (
+                        len(
+                            trabalhos
+                        )
+                    ),
+
+                    "primeiro_ano": (
+                        min(anos)
+                        if anos
+                        else None
+                    ),
+
+                    "ultimo_ano": (
+                        max(anos)
+                        if anos
+                        else None
+                    ),
+
+                    "anos_com_publicacao": (
+                        sorted(
+                            anos
+                        )
+                    ),
+
+                    "regioes_atribuidas": (
+                        sorted(
+                            regioes
+                        )
+                    ),
+                },
+
+                "trabalhos": (
+                    trabalhos
+                ),
+
+                "possiveis_perfis_openalex_fragmentados": (
+                    perfis_fragmentados
+                ),
+            }
+
+            if not primeiro:
+                arquivo.write(
+                    ",\n"
+                )
+
+            texto = json.dumps(
+                registro_final,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+            arquivo.write(
+                "\n".join(
+                    "  " + linha
+
+                    for linha
+                    in texto.splitlines()
+                )
+            )
+
+            primeiro = False
+            quantidade_professores += 1
+
+        arquivo.write(
+            "\n]\n"
+        )
+
+    temporario.replace(
+        caminho_saida
+    )
+
+    return quantidade_professores
 
 
 def _carregar_manifesto_valido(pasta: Path) -> dict[str, Any] | None:
