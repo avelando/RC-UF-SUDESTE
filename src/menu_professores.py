@@ -107,23 +107,32 @@ def mostrar_menu() -> None:
 
 def executar_etapa_completa() -> None:
     """
-    Executa toda a primeira etapa:
+    Executa toda a primeira etapa, ano a ano:
 
-    1. Processa todas as competências mensais;
-    2. Gera os arquivos anuais;
-    3. Gera o histórico completo.
+    1. Para cada ano do período, processa as competências
+       mensais e, em seguida, consolida o ano;
+    2. Após cada consolidação anual bem-sucedida, os arquivos
+       e pastas mensais daquele ano são removidos
+       automaticamente para economizar armazenamento;
+    3. Ao final de todos os anos, gera o histórico completo
+       e os arquivos finais pré-processados.
     """
     config = carregar_configuracao()
 
     print(
         "\nEsta operação processará todas as competências de "
         f"{config.competencia_inicial} até "
-        f"{config.competencia_final}."
+        f"{config.competencia_final}, ano a ano."
     )
 
     print(
-        "Depois, serão gerados os arquivos anuais "
-        "e o histórico completo."
+        "A cada ano concluído, os arquivos mensais desse ano "
+        "serão removidos logo após a consolidação anual."
+    )
+
+    print(
+        "No final, serão gerados o histórico completo "
+        "e os arquivos pré-processados."
     )
 
     confirmou = confirmar(
@@ -134,33 +143,60 @@ def executar_etapa_completa() -> None:
         print("\nOperação cancelada.")
         return
 
-    falhas = processar_periodo(
-        config=config,
-        inicio=config.competencia_inicial,
-        fim=config.competencia_final,
-    )
-
-    if falhas:
-        print(
-            "\nA coleta terminou com competências pendentes."
-        )
-
-        print(
-            "As consolidações não serão executadas para evitar "
-            "a criação de resultados incompletos."
-        )
-
-        print(
-            "Competências com erro: "
-            + ", ".join(falhas)
-        )
-
-        return
-
     for ano in range(
         config.ano_inicial,
         config.ano_final + 1,
     ):
+        mes_inicio_ano = (
+            config.mes_inicial
+            if ano == config.ano_inicial
+            else 1
+        )
+
+        mes_fim_ano = (
+            config.mes_final
+            if ano == config.ano_final
+            else 12
+        )
+
+        inicio_ano = f"{ano:04d}-{mes_inicio_ano:02d}"
+        fim_ano = f"{ano:04d}-{mes_fim_ano:02d}"
+
+        print(
+            "\n"
+            + "=" * 72
+        )
+
+        print(
+            f"Ano {ano}: processando competências de "
+            f"{inicio_ano} até {fim_ano}..."
+        )
+
+        falhas = processar_periodo(
+            config=config,
+            inicio=inicio_ano,
+            fim=fim_ano,
+        )
+
+        if falhas:
+            print(
+                f"\nO ano {ano} terminou com competências "
+                "pendentes."
+            )
+
+            print(
+                "A consolidação deste ano e as etapas "
+                "seguintes não serão executadas para evitar "
+                "a criação de resultados incompletos."
+            )
+
+            print(
+                "Competências com erro: "
+                + ", ".join(falhas)
+            )
+
+            return
+
         print(f"\nConsolidando o ano {ano}...")
 
         resultado = consolidar_ano(

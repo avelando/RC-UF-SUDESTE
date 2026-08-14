@@ -238,6 +238,8 @@ def consolidar_ano(
         for caminho in arquivos_mensais
     )
 
+    ano_completo = not meses_ausentes
+
     manifesto = {
         "status": "concluida",
         "ano": ano,
@@ -276,6 +278,10 @@ def consolidar_ano(
             )
         ),
 
+        "arquivos_mensais_removidos": (
+            ano_completo
+        ),
+
         "observacao": (
             "Competências sem UF confirmada foram "
             "descartadas do consolidado quando a "
@@ -290,7 +296,47 @@ def consolidar_ano(
         manifesto,
     )
 
+    if ano_completo:
+        _remover_mensal_do_ano(
+            config,
+            ano,
+        )
+
     return manifesto
+
+
+def _remover_mensal_do_ano(
+    config: Configuracao,
+    ano: int,
+) -> None:
+    """
+    Remove os arquivos e pastas mensais de um ano já
+    consolidado, para reduzir o uso de armazenamento.
+
+    Só é chamada quando todos os meses do ano foram
+    processados e o consolidado anual já foi gravado
+    com sucesso.
+    """
+    pasta_mensal_ano = (
+        config.pasta_final
+        / "mensal"
+        / f"{ano:04d}"
+    )
+
+    if not pasta_mensal_ano.exists():
+        return
+
+    try:
+        shutil.rmtree(
+            pasta_mensal_ano
+        )
+
+    except OSError as erro:
+        print(
+            "Aviso: não foi possível remover os "
+            f"arquivos mensais de {ano} em "
+            f"{pasta_mensal_ano}: {erro}"
+        )
 
 
 def _acumular_vinculo_anual(
